@@ -10,8 +10,8 @@ CREATE TABLE IF NOT EXISTS Student ( -- Estudiante
     name VARCHAR(100) NOT NULL, -- nombre
     surname VARCHAR(100) NOT NULL, -- apellido
     email VARCHAR(100) UNIQUE NOT NULL, -- correo
-    enrollment VARCHAR(100) UNIQUE NOT NULL, -- legajo
-    registration_date DATE DEFAULT CURRENT_TIMESTAMP -- fecha_registro
+    record VARCHAR(100) UNIQUE NOT NULL, -- legajo
+    registration_date DATE DEFAULT (CURRENT_DATE) -- fecha_registro
 );
 
 -- Course entity
@@ -24,6 +24,16 @@ CREATE TABLE IF NOT EXISTS Course ( -- Materia
     credits INT NOT NULL -- creditos
 );
 
+-- Student course
+CREATE TABLE StudentCourse ( -- EstudianteMateria
+    student_id BIGINT UNIQUE KEY NOT NULL, -- id_estudiante
+    course_id BIGINT UNIQUE KEY NOT NULL, -- id_materia
+    registration_date DATE DEFAULT (CURRENT_DATE), -- fecha_registro
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES Student(student_id),
+    FOREIGN KEY (course_id) REFERENCES Course(course_id)
+);
+
 -- Mentor entity
 CREATE TABLE IF NOT EXISTS Mentor ( -- Tutor
     mentor_id BIGINT PRIMARY KEY AUTO_INCREMENT, -- id_tutor
@@ -31,16 +41,63 @@ CREATE TABLE IF NOT EXISTS Mentor ( -- Tutor
     surname VARCHAR(100) NOT NULL, -- apellido
     email VARCHAR(100) UNIQUE NOT NULL, -- correo
     tuition VARCHAR(100) UNIQUE NOT NULL, -- matricula
-    registration_date DATE DEFAULT CURRENT_TIMESTAMP -- fecha_registro
+    registration_date DATE DEFAULT (CURRENT_DATE) -- fecha_registro
 );
 
 -- Mentoring entity
 CREATE TABLE IF NOT EXISTS Mentoring ( -- Tutoria
     mentoring_id BIGINT PRIMARY KEY AUTO_INCREMENT, -- id_tutoria
     name VARCHAR(100) NOT NULL, -- nombre
-    modality  VARCHAR(50) NOT NULL, -- modalidad
+    modality VARCHAR(50) NOT NULL, -- modalidad
     room INT NOT NULL, -- sala
     meeting_link VARCHAR(200) UNIQUE NOT NULL, -- link_reunion
     mentor_id BIGINT UNIQUE KEY NOT NULL, -- id_tutor
-    FOREIGN KEY (mentor_id) REFERENCES Mentor(mentor_id)
+    course_id BIGINT UNIQUE KEY NOT NULL, -- id_materia
+    FOREIGN KEY (mentor_id) REFERENCES Mentor(mentor_id),
+    FOREIGN KEY (course_id) REFERENCES Course(course_id)
 );
+
+-- Student mentoring
+CREATE TABLE StudentMentoring ( -- EstudianteTutoria
+    student_id BIGINT UNIQUE KEY NOT NULL, -- id_estudiante
+    mentoring_id BIGINT UNIQUE KEY NOT NULL, -- id_tutoria
+    PRIMARY KEY (student_id, mentoring_id),
+    FOREIGN KEY (student_id) REFERENCES Student(student_id),
+    FOREIGN KEY (mentoring_id) REFERENCES Mentoring(mentoring_id)
+);
+
+INSERT INTO Student(name, surname, email, record)
+VALUES	('John', 'Doe', 'john.doe@example.com', '123456');
+
+SELECT Student.*
+FROM Student;
+
+INSERT INTO Course(name, year, term, module, credits)
+VALUES	('Software Development I', 2025, 1, 3, 3);
+
+SELECT Course.*
+FROM Course;
+
+INSERT INTO StudentCourse(student_id, course_id)
+VALUES	(1, 1);
+
+SELECT StudentCourse.*
+FROM StudentCourse;
+
+INSERT INTO Mentor(name, surname, email, tuition)
+VALUES	('Margaret', 'Jones', 'margaret.jones@example.com', 'ABCDEF');
+
+SELECT Mentor.*
+FROM Mentor;
+
+INSERT INTO Mentoring(name, modality, room, meeting_link, mentor_id, course_id)
+VALUES	('SDI Tutoring Session', 'Virtual', 103, 'https://example.com', 1, 1);
+
+SELECT Mentoring.*
+FROM Mentoring;
+
+INSERT INTO StudentMentoring(student_id, mentoring_id)
+VALUES	(1, 1);
+
+SELECT StudentMentoring.*
+FROM StudentMentoring;
