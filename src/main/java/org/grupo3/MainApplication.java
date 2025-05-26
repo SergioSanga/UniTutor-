@@ -3,13 +3,12 @@ package org.grupo3;
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 
 /**
  * Grupo 3 - UniTutor
  */
 public class MainApplication {
-    public static void main(String[] args) throws SQLException {
+    public static void main(String[] args) {
         Connection connection = ConnectionProvider.getConnection();
 
         if (!(connection == null)) {

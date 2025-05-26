@@ -26,18 +26,16 @@ public class ConnectionProvider {
         className = properties.getProperty("className");
     }
 
-    public static Connection getConnection() throws SQLException {
+    public static Connection getConnection() {
         try {
             Class.forName(className);
-        } catch (ClassNotFoundException e) {
-            throw new SQLException(e);
+            if (connection == null) {
+                connection = DriverManager.getConnection(url, user, password);
+            }
+            return connection;
+        } catch (ClassNotFoundException | SQLException e) {
+            throw new RuntimeException("Failed to get database connection.", e);
         }
-
-        if (connection == null) {
-            connection = DriverManager.getConnection(url, user, password);
-        }
-
-        return connection;
     }
 
 }
