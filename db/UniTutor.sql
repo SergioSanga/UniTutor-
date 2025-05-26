@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS Student ( -- Estudiante
 CREATE TABLE IF NOT EXISTS Course ( -- Materia
     course_id BIGINT PRIMARY KEY AUTO_INCREMENT, -- id_materia
     name VARCHAR(100) UNIQUE NOT NULL, -- nombre
+    code VARCHAR(100) NOT NULL, -- código
     year INT NOT NULL, -- anio
     term INT NOT NULL, -- semestre
     module INT NOT NULL, -- modulo
@@ -48,7 +49,7 @@ CREATE TABLE IF NOT EXISTS Mentor ( -- Tutor
 CREATE TABLE IF NOT EXISTS Mentoring ( -- Tutoria
     mentoring_id BIGINT PRIMARY KEY AUTO_INCREMENT, -- id_tutoria
     name VARCHAR(100) NOT NULL, -- nombre
-    modality VARCHAR(50) NOT NULL, -- modalidad
+    modality VARCHAR(100) NOT NULL, -- modalidad
     room INT NOT NULL, -- sala
     meeting_link VARCHAR(200) UNIQUE NOT NULL, -- link_reunion
     mentor_id BIGINT UNIQUE KEY NOT NULL, -- id_tutor
@@ -72,8 +73,8 @@ VALUES	('John', 'Doe', 'john.doe@example.com', '123456');
 SELECT Student.*
 FROM Student;
 
-INSERT INTO Course(name, year, term, module, credits)
-VALUES	('Software Development I', 2025, 1, 3, 3);
+INSERT INTO Course(name, code, year, term, module, credits)
+VALUES	('Software Development I', 'ABC123', 2025, 1, 3, 3);
 
 SELECT Course.*
 FROM Course;
