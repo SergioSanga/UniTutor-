@@ -10,6 +10,20 @@ public class Mentor {
     private String tuition;
     private LocalDate registrationDate;
 
+    public Mentor(int mentorID, LocalDate registrationDate, String tuition, String email, String name, String surname) {
+        this.mentorID = mentorID;
+        this.registrationDate = registrationDate;
+        this.tuition = tuition;
+        this.email = email;
+        this.name = name;
+        this.surname = surname;
+    }
+
+    // Factory method
+    public static Mentor create(int mentorID, LocalDate registrationDate, String name, String surname, String email, String tuition) {
+        return new Mentor(mentorID, registrationDate, name, surname, email, tuition);
+    }
+
     public int getMentorID() {
         return mentorID;
     }
