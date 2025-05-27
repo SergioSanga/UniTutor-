@@ -1,0 +1,58 @@
+package org.grupo3.contexts.unitutor.student.domain;
+
+import java.time.LocalDate;
+
+public class Student {
+    private int studentId;
+    private String name;
+    private String surname;
+    private String email;
+    private String record;
+    private LocalDate registrationDate;
+
+    public Student(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+        this.studentId = studentId;
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.record = record;
+        this.registrationDate = registrationDate;
+    }
+
+    // Getters
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getRecord() {
+        return record;
+    }
+
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "studentId=" + studentId +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", email='" + email + '\'' +
+                ", record='" + record + '\'' +
+                ", registrationDate=" + registrationDate +
+                '}';
+    }
+}
