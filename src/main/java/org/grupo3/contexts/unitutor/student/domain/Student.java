@@ -18,7 +18,10 @@ public class Student {
         this.record = record;
         this.registrationDate = registrationDate;
     }
-
+    // Factory method
+    public static Student create(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+        return new Student(studentId, name, surname, email, record, registrationDate);
+    }
     // Getters
     public int getStudentId() {
         return studentId;
