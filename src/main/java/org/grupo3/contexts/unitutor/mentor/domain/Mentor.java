@@ -3,32 +3,36 @@ import java.time.LocalDate;
 
 public class Mentor {
 
-    private int mentorID;
+    private Integer mentorID;
     private String name;
     private String surname;
     private String email;
     private String tuition;
     private LocalDate registrationDate;
 
-    public Mentor(int mentorID, LocalDate registrationDate, String tuition, String email, String name, String surname) {
+
+    public Mentor(Integer mentorID, String name, String surname, String email, String tuition, LocalDate registrationDate) {
         this.mentorID = mentorID;
-        this.registrationDate = registrationDate;
-        this.tuition = tuition;
-        this.email = email;
         this.name = name;
         this.surname = surname;
+        this.email = email;
+        this.tuition = tuition;
+        this.registrationDate = registrationDate;
     }
 
-    // Factory method
-    public static Mentor create(int mentorID, LocalDate registrationDate, String name, String surname, String email, String tuition) {
-        return new Mentor(mentorID, registrationDate, name, surname, email, tuition);
+    public static Mentor createWithId(Integer mentorID, String name, String surname, String email, String tuition, LocalDate registrationDate) {
+        return new Mentor(mentorID, name, surname, email, tuition, registrationDate);
     }
 
-    public int getMentorID() {
+    public static Mentor createWithoutId(String name, String surname, String email, String tuition, LocalDate registrationDate) {
+        return new Mentor(null, name, surname, email, tuition, registrationDate);
+    }
+
+    public Integer getMentorID() {
         return mentorID;
     }
 
-    public void setMentorID(int mentorID) {
+    public void setMentorID(Integer mentorID) {
         this.mentorID = mentorID;
     }
 
