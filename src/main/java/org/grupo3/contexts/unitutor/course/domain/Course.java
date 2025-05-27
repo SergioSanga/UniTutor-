@@ -19,6 +19,14 @@ public class Course {
         this.credits = credits;
     }
 
+    public static Course createWithId(Integer id, String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
+        return new Course(id, name, code, year, module, semester, credits);
+    }
+
+    public static Course createWithoutId(String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
+        return new Course(null, name, code, year, module, semester, credits);
+    }
+
     public Integer getId() {
         return id;
     }
