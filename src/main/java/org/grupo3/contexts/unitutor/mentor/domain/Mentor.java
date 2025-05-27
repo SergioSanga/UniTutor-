@@ -11,7 +11,7 @@ public class Mentor {
     private LocalDate registrationDate;
 
 
-    public Mentor(Integer mentorID, String name, String surname, String email, String tuition, LocalDate registrationDate) {
+    private Mentor(Integer mentorID, String name, String surname, String email, String tuition, LocalDate registrationDate) {
         this.mentorID = mentorID;
         this.name = name;
         this.surname = surname;
