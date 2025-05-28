@@ -10,7 +10,7 @@ public class Student {
     private String record;
     private LocalDate registrationDate;
 
-    public Student(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+    private Student(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
         this.studentId = studentId;
         this.name = name;
         this.surname = surname;
@@ -19,9 +19,10 @@ public class Student {
         this.registrationDate = registrationDate;
     }
     // Factory method
-    public static Student create(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+    public static Student createWithId(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
         return new Student(studentId, name, surname, email, record, registrationDate);
     }
+
     // Getters
     public int getStudentId() {
         return studentId;
