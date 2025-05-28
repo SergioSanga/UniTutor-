@@ -3,10 +3,9 @@ package org.grupo3.contexts.unitutor.mentor.infrastructure;
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
 import org.grupo3.contexts.unitutor.mentor.domain.Mentor;
 import org.grupo3.contexts.unitutor.mentor.domain.MentorRepository;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
+
+import java.sql.*;
+import java.time.LocalDate;
 import java.util.Optional;
 
 public class MySQLMentorRepository implements MentorRepository {
@@ -23,7 +22,6 @@ public class MySQLMentorRepository implements MentorRepository {
             statement.setString(3, mentor.getEmail());
             statement.setString(4, mentor.getTuition());
 
-
             statement.executeUpdate();
             ResultSet result = statement.getGeneratedKeys();
 
@@ -38,7 +36,30 @@ public class MySQLMentorRepository implements MentorRepository {
 
     @Override
     public Optional<Mentor> searchByTuition(String tuition) {
-        return Optional.empty();
+        Mentor mentor = null;
+        try {
+            String sql = "SELECT * FROM Mentor WHERE tuition = ?";
+
+            Connection conn = ConnectionProvider.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql);
+
+            statement.setString(1, tuition);
+            ResultSet result = statement.executeQuery();
+
+            if (result.next()) {
+                mentor = this.toMentor(result);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Optional.ofNullable(mentor);
+    }
+
+    private Mentor toMentor(ResultSet resultSet) throws SQLException {
+        return Mentor.createWithId(
+                resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
+                resultSet.getString(4), resultSet.getString(5), LocalDate.parse(resultSet.getString(6)));
     }
 
 
