@@ -48,6 +48,30 @@ public class Student {
         return registrationDate;
     }
 
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
+    }
+
+    public void setRecord(String record) {
+        this.record = record;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
+    }
+
     @Override
     public String toString() {
         return "Student{" +
