@@ -19,24 +19,32 @@ public class Student {
         this.registrationDate = registrationDate;
     }
     // Factory method
+    public static Student createWithoutId(String name, String surname, String email, String record, LocalDate registrationDate) {
+        return new Student(0, name, surname, email, record, registrationDate);
+    }
+
     public static Student createWithId(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
         return new Student(studentId, name, surname, email, record, registrationDate);
     }
 
     // Getters
     public int getStudentId() {
+
         return studentId;
     }
 
     public String getName() {
+
         return name;
     }
 
     public String getSurname() {
+
         return surname;
     }
 
     public String getEmail() {
+
         return email;
     }
 
@@ -45,6 +53,7 @@ public class Student {
     }
 
     public LocalDate getRegistrationDate() {
+
         return registrationDate;
     }
 
