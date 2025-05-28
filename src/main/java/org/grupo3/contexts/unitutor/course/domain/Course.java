@@ -9,7 +9,7 @@ public class Course {
     private Integer semester;
     private Integer credits;
 
-    public Course(Integer id, String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
+    private Course(Integer id, String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
         this.id = id;
         this.name = name;
         this.code = code;
