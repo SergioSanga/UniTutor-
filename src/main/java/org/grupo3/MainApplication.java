@@ -1,9 +1,12 @@
 package org.grupo3;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
-import org.grupo3.contexts.unitutor.course.domain.Course;
+
 import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
 import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
+
+import org.grupo3.contexts.unitutor.mentor.domain.MentorRepository;
+import org.grupo3.contexts.unitutor.mentor.infrastructure.MySQLMentorRepository;
 
 import java.sql.Connection;
 
@@ -17,8 +20,9 @@ public class MainApplication {
         if (!(connection == null)) {
             System.out.println("Successfully connected to MySQL database.");
         }
-    }
 
-    CourseRepository repository = new MySQLCourseRepository();
+        MentorRepository mentorRepository = new MySQLMentorRepository();
+        CourseRepository courseRepository = new MySQLCourseRepository();
+    }
 
 }
