@@ -3,8 +3,6 @@ package org.grupo3;
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
 
 import java.sql.Connection;
-import java.time.LocalDate;
-import java.util.Optional;
 
 /**
  * Grupo 3 - UniTutor
