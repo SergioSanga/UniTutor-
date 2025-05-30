@@ -5,7 +5,6 @@ import org.grupo3.contexts.unitutor.student.domain.Student;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -13,10 +12,9 @@ import java.sql.Statement;
 import java.util.Optional;
 
 public class MySQLStudentRepository implements StudentRepository {
-
     @Override
     public Student save(Student student) {
-        String sql = "INSERT INTO Student(name, surname, email, record) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Student(name, surname, email, record) VALUES (?, ?, ?, ?)";
 
         try (
                 Connection conn = ConnectionProvider.getConnection();
@@ -42,7 +40,7 @@ public class MySQLStudentRepository implements StudentRepository {
 
     @Override
     public Optional<Student> searchByRecord(String record) {
-
         return Optional.empty();
     }
+
 }
