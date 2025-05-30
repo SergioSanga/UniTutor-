@@ -60,6 +60,6 @@ public class MySQLCourseRepository implements CourseRepository {
     private Course toCourse(ResultSet resultSet) throws SQLException {
         return Course.createWithId(
                 resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
-                resultSet.getInt(4), resultSet.getInt(5), resultSet.getInt(6), resultSet.getInt(7);
+                resultSet.getInt(4), resultSet.getInt(5), resultSet.getInt(6), resultSet.getInt(7));
     }
 }
