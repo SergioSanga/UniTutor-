@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.Optional;
 
 public class MySQLCourseRepository implements CourseRepository {
     @Override
@@ -34,6 +35,11 @@ public class MySQLCourseRepository implements CourseRepository {
             e.printStackTrace();
         }
         return course;
+    }
+
+    @Override
+    public Optional<Course> searchByCode(String code) {
+        return Optional.empty();
     }
 
 }
