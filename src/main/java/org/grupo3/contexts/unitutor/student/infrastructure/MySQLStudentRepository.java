@@ -1,6 +1,7 @@
 package org.grupo3.contexts.unitutor.student.infrastructure;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
+
 import org.grupo3.contexts.unitutor.student.domain.Student;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 
@@ -9,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.Optional;
 
 public class MySQLStudentRepository implements StudentRepository {
@@ -40,7 +42,30 @@ public class MySQLStudentRepository implements StudentRepository {
 
     @Override
     public Optional<Student> searchByRecord(String record) {
-        return Optional.empty();
+        Student student = null;
+        try {
+            String sql = "SELECT * FROM Student WHERE record = ?";
+
+            Connection conn = ConnectionProvider.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql);
+
+            statement.setString(1, record);
+            ResultSet result = statement.executeQuery();
+
+            if (result.next()) {
+                student = this.toStudent(result);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Optional.ofNullable(student);
+    }
+
+    private Student toStudent(ResultSet resultSet) throws SQLException {
+        return Student.createWithId(
+                resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
+                resultSet.getString(4), resultSet.getString(5), LocalDate.parse(resultSet.getString(6)));
     }
 
 }
