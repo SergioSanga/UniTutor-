@@ -1,9 +1,6 @@
 package org.grupo3;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
-import org.grupo3.contexts.unitutor.course.application.CourseCreator;
-import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
-import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 
 import java.sql.Connection;
 
@@ -18,8 +15,4 @@ public class MainApplication {
             System.out.println("Successfully connected to MySQL database.");
         }
     }
-
-    CourseRepository repository = new MySQLCourseRepository();
-    CourseCreator courseCreator = new CourseCreator(repository);
-
 }
