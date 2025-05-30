@@ -3,10 +3,8 @@ package org.grupo3.contexts.unitutor.course.infrastructure;
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
 import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
+
+import java.sql.*;
 import java.util.Optional;
 
 public class MySQLCourseRepository implements CourseRepository {
@@ -39,7 +37,29 @@ public class MySQLCourseRepository implements CourseRepository {
 
     @Override
     public Optional<Course> searchByCode(String code) {
-        return Optional.empty();
+        Course course = null;
+        try {
+                String sql = "SELECT * FROM Course WHERE code = ?";
+
+            Connection conn = ConnectionProvider.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql);
+
+            statement.setString(1, code);
+            ResultSet result = statement.executeQuery();
+
+            if (result.next()) {
+                course = this.toCourse(result);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Optional.ofNullable(course);
     }
 
+    private Course toCourse(ResultSet resultSet) throws SQLException {
+        return Course.createWithId(
+                resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
+                resultSet.getInt(4), resultSet.getInt(5), resultSet.getInt(6), resultSet.getInt(7));
+    }
 }
