@@ -3,14 +3,14 @@ package org.grupo3.contexts.unitutor.student.domain;
 import java.time.LocalDate;
 
 public class Student {
-    private int studentId;
+    private Integer studentId;
     private String name;
     private String surname;
     private String email;
     private String record;
     private LocalDate registrationDate;
 
-    private Student(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+    private Student(Integer studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
         this.studentId = studentId;
         this.name = name;
         this.surname = surname;
@@ -18,17 +18,16 @@ public class Student {
         this.record = record;
         this.registrationDate = registrationDate;
     }
-    // Factory method
-    public static Student createWithoutId(String name, String surname, String email, String record, LocalDate registrationDate) {
-        return new Student(0, name, surname, email, record, registrationDate);
-    }
 
-    public static Student createWithId(int studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
+    public static Student createWithId(Integer studentId, String name, String surname, String email, String record, LocalDate registrationDate) {
         return new Student(studentId, name, surname, email, record, registrationDate);
     }
 
-    // Getters
-    public int getStudentId() {
+    public static Student createWithoutId(String name, String surname, String email, String record, LocalDate registrationDate) {
+        return new Student(null, name, surname, email, record, registrationDate);
+    }
+
+    public Integer getStudentId() {
 
         return studentId;
     }
@@ -77,7 +76,7 @@ public class Student {
         this.name = name;
     }
 
-    public void setStudentId(int studentId) {
+    public void setStudentId(Integer studentId) {
         this.studentId = studentId;
     }
 
