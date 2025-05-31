@@ -12,7 +12,7 @@ public class StudentCreator {
         this.repository = repository;
     }
 
-    public Student creator(String name, String surname, String email, String record) {
+    public Student create(String name, String surname, String email, String record) {
         validateName(name);
         validateSurname(surname);
         validateEmail(email);
