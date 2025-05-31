@@ -1,18 +1,18 @@
 package org.grupo3.contexts.unitutor.mentor.infrastructure;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
+
 import org.grupo3.contexts.unitutor.mentor.domain.Mentor;
 import org.grupo3.contexts.unitutor.mentor.domain.MentorRepository;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.Optional;
 
 public class MySQLMentorRepository implements MentorRepository {
     @Override
     public Mentor save(Mentor mentor) {
         try {
-            String sql = "INSERT INTO Mentor(name, surname, email, tuition) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO Mentor(name, surname, email, tuition, registration_date) VALUES (?, ?, ?, ?, ?)";
 
             Connection conn = ConnectionProvider.getConnection();
             PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -21,6 +21,7 @@ public class MySQLMentorRepository implements MentorRepository {
             statement.setString(2, mentor.getSurname());
             statement.setString(3, mentor.getEmail());
             statement.setString(4, mentor.getTuition());
+            statement.setDate(5, Date.valueOf(mentor.getRegistrationDate()));
 
             statement.executeUpdate();
             ResultSet result = statement.getGeneratedKeys();
@@ -59,8 +60,6 @@ public class MySQLMentorRepository implements MentorRepository {
     private Mentor toMentor(ResultSet resultSet) throws SQLException {
         return Mentor.createWithId(
                 resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
-                resultSet.getString(4), resultSet.getString(5), LocalDate.parse(resultSet.getString(6)));
+                resultSet.getString(4), resultSet.getString(5), resultSet.getDate(6).toLocalDate());
     }
-
-
 }
