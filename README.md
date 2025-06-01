@@ -20,19 +20,19 @@ mvn clean install
 ```
 # Implementation Process
 
-## 1️⃣ Entity Creation
+## 1. Entity Creation
 Define the key entities that structure the database, ensuring well-organized and coherent data.
 
-## 2️⃣ Relationship Definition
+## 2️. Relationship Definition
 Establish connections between entities to guarantee integrity and optimize data queries.
 
-## 3️⃣ Applying Constraints
+## 3️. Applying Constraints
 Implement rules such as primary and foreign keys to maintain data security and consistency.
 
-## 4️⃣ Modeling New Entities
+## 4️. Modeling New Entities
 Identify and model new entities or weak classes emerging from relationships between existing ones.
 
-## 5️⃣ Defining Behavior and Implementation
+## 5️. Defining Behavior and Implementation
 Determine business logic and entity behavior, ensuring proper integration into the database.
 
 ## Progressive Implementation in Java
