@@ -18,3 +18,22 @@ mvn -U idea:idea
 ```console
 mvn clean install
 ```
+# Implementation Process
+
+## 1️⃣ Entity Creation
+Define the key entities that structure the database, ensuring well-organized and coherent data.
+
+## 2️⃣ Relationship Definition
+Establish connections between entities to guarantee integrity and optimize data queries.
+
+## 3️⃣ Applying Constraints
+Implement rules such as primary and foreign keys to maintain data security and consistency.
+
+## 4️⃣ Modeling New Entities
+Identify and model new entities or weak classes emerging from relationships between existing ones.
+
+## 5️⃣ Defining Behavior and Implementation
+Determine business logic and entity behavior, ensuring proper integration into the database.
+
+## Progressive Implementation in Java
+Although the data model will be complete from the beginning, its integration into Java will be gradual, allowing for adjustments and improvements throughout development.
