@@ -9,7 +9,7 @@ public class Mentoring {
     private Integer mentorId;
     private Integer courseId;
 
-    public Mentoring(Integer mentoringId, String name, String modality, Integer room, String meetingLink, Integer mentorId, Integer courseId) {
+    private Mentoring(Integer mentoringId, String name, String modality, Integer room, String meetingLink, Integer mentorId, Integer courseId) {
         this.mentoringId = mentoringId;
         this.name = name;
         this.modality = modality;
@@ -17,6 +17,14 @@ public class Mentoring {
         this.meetingLink = meetingLink;
         this.mentorId = mentorId;
         this.courseId = courseId;
+    }
+
+    public static Mentoring createWithId(Integer mentoringId, String name, String modality, Integer room, String meetingLink, Integer mentorId, Integer courseId) {
+        return new Mentoring(mentoringId, name, modality, room, meetingLink, mentorId, courseId);
+    }
+
+    public static Mentoring createWithoutId(String name, String modality, Integer room, String meetingLink, Integer mentorId, Integer courseId) {
+        return new Mentoring(null, name, modality, room, meetingLink, mentorId, courseId);
     }
 
     public Integer getMentoringId() {
