@@ -7,10 +7,14 @@ public class StudentMentoring {
     private Integer mentoringId;
     private LocalDateTime registrationDateTime;
 
-    public StudentMentoring(Integer studentId, Integer mentoringId, LocalDateTime registrationDateTime) {
+    private StudentMentoring(Integer studentId, Integer mentoringId, LocalDateTime registrationDateTime) {
         this.studentId = studentId;
         this.mentoringId = mentoringId;
         this.registrationDateTime = registrationDateTime;
+    }
+
+    public static StudentMentoring create(Integer studentId, Integer mentoringId, LocalDateTime registrationDateTime) {
+        return new StudentMentoring(studentId, mentoringId, registrationDateTime);
     }
 
     public Integer getStudentId() {
