@@ -28,4 +28,13 @@ public class StudentCourse {
         return registrationDateTime;
     }
 
+    @Override
+    public String toString() {
+        return "StudentCourse{" +
+                "studentId=" + studentId +
+                ", courseId=" + courseId +
+                ", registrationDateTime=" + registrationDateTime +
+                '}';
+    }
+
 }
