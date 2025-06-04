@@ -9,7 +9,7 @@ public class StudentCourse {
     private StudentCourse(int studentId, int courseId, LocalDateTime registrationDateTime) {
         this.studentId = studentId;
         this.courseId = courseId;
-        this.registrationDateTime = LocalDateTime.now();;
+        this.registrationDateTime = registrationDateTime;
     }
 
     public static StudentCourse create(int studentId, int courseId, LocalDateTime registrationDateTime) {
