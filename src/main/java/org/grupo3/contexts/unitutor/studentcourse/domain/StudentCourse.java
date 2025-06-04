@@ -6,10 +6,14 @@ public class StudentCourse {
     private final int courseId;
     private final LocalDateTime registrationDateTime;
 
-    public StudentCourse(int studentId, int courseId, LocalDateTime registrationDateTime) {
+    private StudentCourse(int studentId, int courseId, LocalDateTime registrationDateTime) {
         this.studentId = studentId;
         this.courseId = courseId;
         this.registrationDateTime = LocalDateTime.now();;
+    }
+
+    public static StudentCourse create(int studentId, int courseId, LocalDateTime registrationDateTime) {
+        return new StudentCourse(studentId, courseId, registrationDateTime);
     }
 
     public int getStudentId() {
