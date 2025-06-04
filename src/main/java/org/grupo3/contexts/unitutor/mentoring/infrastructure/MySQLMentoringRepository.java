@@ -11,7 +11,29 @@ import java.util.List;
 public class MySQLMentoringRepository implements MentoringRepository {
     @Override
     public Mentoring save(Mentoring mentoring) {
-        return null;
+        try {
+            String sql = "INSERT INTO Mentoring(name, modality, room, meeting_link, mentor_id, course_id) VALUES (?, ?, ?, ?, ?, ?)";
+
+            Connection conn = ConnectionProvider.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+
+            statement.setString(1, mentoring.getName());
+            statement.setString(2, mentoring.getModality());
+            statement.setInt(3, mentoring.getRoom());
+            statement.setString(4, mentoring.getMeetingLink());
+            statement.setInt(5, mentoring.getMentorId());
+            statement.setInt(6, mentoring.getCourseId());
+
+            statement.executeUpdate();
+            ResultSet result = statement.getGeneratedKeys();
+
+            if (result.next()) {
+                mentoring.setMentoringId(result.getInt(1));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return mentoring;
     }
 
     @Override
