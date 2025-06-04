@@ -29,18 +29,6 @@ public class StudentMentoring {
         return registrationDateTime;
     }
 
-    public void setStudentId(int studentId) {
-        this.studentId = studentId;
-    }
-
-    public void setMentoringId(int mentoringId) {
-        this.mentoringId = mentoringId;
-    }
-
-    public void setRegistrationDateTime(LocalDateTime registrationDateTime) {
-        this.registrationDateTime = registrationDateTime;
-    }
-
     @Override
     public String toString() {
         return "StudentMentoring{" +
