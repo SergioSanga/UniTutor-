@@ -3,25 +3,25 @@ package org.grupo3.contexts.unitutor.studentMentoring.domain;
 import java.time.LocalDateTime;
 
 public class StudentMentoring {
-    private Integer studentId;
-    private Integer mentoringId;
+    private int studentId;
+    private int mentoringId;
     private LocalDateTime registrationDateTime;
 
-    private StudentMentoring(Integer studentId, Integer mentoringId, LocalDateTime registrationDateTime) {
+    private StudentMentoring(int studentId, int mentoringId, LocalDateTime registrationDateTime) {
         this.studentId = studentId;
         this.mentoringId = mentoringId;
         this.registrationDateTime = registrationDateTime;
     }
 
-    public static StudentMentoring create(Integer studentId, Integer mentoringId, LocalDateTime registrationDateTime) {
+    public static StudentMentoring create(int studentId, int mentoringId, LocalDateTime registrationDateTime) {
         return new StudentMentoring(studentId, mentoringId, registrationDateTime);
     }
 
-    public Integer getStudentId() {
+    public int getStudentId() {
         return studentId;
     }
 
-    public Integer getMentoringId() {
+    public int getMentoringId() {
         return mentoringId;
     }
 
@@ -29,11 +29,11 @@ public class StudentMentoring {
         return registrationDateTime;
     }
 
-    public void setStudentId(Integer studentId) {
+    public void setStudentId(int studentId) {
         this.studentId = studentId;
     }
 
-    public void setMentoringId(Integer mentoringId) {
+    public void setMentoringId(int mentoringId) {
         this.mentoringId = mentoringId;
     }
 
