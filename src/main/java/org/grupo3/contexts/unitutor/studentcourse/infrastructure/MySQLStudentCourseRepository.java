@@ -11,7 +11,7 @@ public class MySQLStudentCourseRepository implements StudentCourseRepository {
     @Override
     public StudentCourse save(StudentCourse studentCourse) {
         try {
-            String sql = "INSERT INTO StudentCourse(studentID, courseID, registrationDateTime) VALUES (?, ?, ?)";
+            String sql = "INSERT INTO StudentCourse(student_id, course_id, registration_datetime) VALUES (?, ?, ?)";
 
             Connection connection = ConnectionProvider.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
