@@ -21,21 +21,13 @@ public class MentoringCreator {
     }
 
     public Mentoring create(String name, String modality, Integer room, String meetingLink, String tuition, String code) {
-        Mentor mentor = this.ensureMentorExists(tuition);
-        Course course = this.ensureCourseExists(code);
+        Mentor mentor = this.byTuitionMentorFinder.findByTuition(tuition);
+        Course course = this.byCodeCourseFinder.findCourseByCode(code);
 
         Mentoring mentoringWithoutId = Mentoring.createWithoutId(name, modality, room, meetingLink, mentor.getMentorID(), course.getId());
 
         System.out.println(mentoringWithoutId);
 
         return repository.save(mentoringWithoutId);
-    }
-
-    private Mentor ensureMentorExists(String tuition) {
-        return this.byTuitionMentorFinder.findByTuition(tuition);
-    }
-
-    private Course ensureCourseExists(String code) {
-        return this.byCodeCourseFinder.findCourseByCode(code);
     }
 }
