@@ -1,16 +1,20 @@
 package org.grupo3.apps.unitutor.cliapp;
 
+import org.grupo3.apps.unitutor.cliapp.admin.AdminMenu;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
 public class MainMenu {
     private final Scanner scanner;
-    private Map<Integer, String> actions;
+    private final Map<Integer, String> actions;
+    private final AdminMenu adminMenu;
 
     private MainMenu(Scanner scanner, Map<Integer, String> actions) {
         this.scanner = scanner;
         this.actions = actions;
+        this.adminMenu = new AdminMenu(this.scanner);
     }
 
     public static MainMenu create() {
@@ -19,8 +23,9 @@ public class MainMenu {
         actions.put(1, "CREATE-MNT");
         actions.put(2, "CREATE-CRS");
         actions.put(3, "CREATE-STD");
-        actions.put(4, "SEARCH-ALL-CRS");
-        actions.put(5, "SEARCH-ALL-MNTRNG");
+        actions.put(4, "CREATE-MNTRNG");
+        actions.put(5, "CREATE-STD-CRS");
+        actions.put(6, "CREATE-STD-MTRNG");
 
         return new MainMenu(new Scanner(System.in), actions);
     }
@@ -31,8 +36,9 @@ public class MainMenu {
             System.out.println("1. Crear tutor");
             System.out.println("2. Crear materia");
             System.out.println("3. Crear estudiante");
-            System.out.println("4. Buscar todas las materias");
-            System.out.println("5. Buscar todas las tutorías");
+            System.out.println("4. Crear una tutoría");
+            System.out.println("5. Inscribirse en una materia");
+            System.out.println("6. Agendar una tutoría");
             System.out.print("Elija una opción (finaliza con 0): ");
 
             option = this.scanner.nextInt();
@@ -44,19 +50,22 @@ public class MainMenu {
 
                 if (!(action == null)) {
                     if (action.equals("CREATE-MNT")) {
-                        System.out.println("Llamar a mentorCreator.create()");
+                        adminMenu.createMentor();
                     }
                     if (action.equals("CREATE-CRS")) {
-                        System.out.println("Llamar a courseCreator.create()");
+                        System.out.println("Llamar a adminMenu.createCourse()");
                     }
                     if (action.equals("CREATE-STD")) {
-                        System.out.println("Llamar a studentCreator.create()");
+                        System.out.println("Llamar a adminMenu.createStudent()");
                     }
-                    if (action.equals("SEARCH-ALL-CRS")) {
-                        System.out.println("Llamar a allCoursesSearcher.searchAll()");
+                    if (action.equals("CREATE-MNTRNG")) {
+                        System.out.println("Llamar a mentorMenu.createMentoring()");
                     }
-                    if (action.equals("SEARCH-ALL-MNTRNG")) {
-                        System.out.println("Llamar a allMentoringsSearcher.searchAll()");
+                    if (action.equals("CREATE-STD-CRS")) {
+                        System.out.println("Llamar a studentMenu.createStudentCourse()");
+                    }
+                    if (action.equals("CREATE-STD-MNTRNG")) {
+                        System.out.println("Llamar a studentMenu.createStudentMentoring()");
                     }
                 } else {
                     System.out.println("Opción inválida. Intente nuevamente.");
