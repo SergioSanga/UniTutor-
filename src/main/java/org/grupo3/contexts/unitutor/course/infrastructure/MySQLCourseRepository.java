@@ -5,6 +5,8 @@ import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
 
 import java.sql.*;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 public class MySQLCourseRepository implements CourseRepository {
@@ -55,6 +57,27 @@ public class MySQLCourseRepository implements CourseRepository {
             e.printStackTrace();
         }
         return Optional.ofNullable(course);
+    }
+
+
+    @Override
+    public List<Course> serchAllCourse() {
+        List<Course> course = new LinkedList<>();
+        try {
+            String sql = "SELECT * FROM Course";
+
+            Connection conn = ConnectionProvider.getConnection();
+            PreparedStatement statement = conn.prepareStatement(sql);
+
+            ResultSet results = statement.executeQuery();
+
+            while (results.next()) {
+                course.add(this.toCourse(results));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return course;//1
     }
 
     private Course toCourse(ResultSet resultSet) throws SQLException {

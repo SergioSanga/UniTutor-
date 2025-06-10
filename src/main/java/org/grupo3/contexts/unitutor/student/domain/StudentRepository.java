@@ -1,5 +1,6 @@
 package org.grupo3.contexts.unitutor.student.domain;
 
+
 import java.util.Optional;
 
 public interface StudentRepository {

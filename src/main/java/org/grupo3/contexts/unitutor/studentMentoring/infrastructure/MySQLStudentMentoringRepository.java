@@ -1,0 +1,31 @@
+package org.grupo3.contexts.unitutor.studentMentoring.infrastructure;
+
+import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
+import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoring;
+import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoringRepository;
+
+import java.sql.*;
+
+public class MySQLStudentMentoringRepository implements StudentMentoringRepository {
+
+    @Override
+    public StudentMentoring save(StudentMentoring studentMentoring) {
+        try {
+            String sql = "INSERT INTO StudentMentoring(student_id, mentoring_id, registration_datetime) VALUES (?, ?, ?)";
+
+            Connection connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
+
+            statement.setInt(1, studentMentoring.getStudentId());
+            statement.setInt(2, studentMentoring.getMentoringId());
+            statement.setTimestamp(3, Timestamp.valueOf(studentMentoring.getRegistrationDateTime()));
+
+            statement.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return studentMentoring;
+    }
+}
