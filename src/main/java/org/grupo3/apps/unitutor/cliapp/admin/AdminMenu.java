@@ -24,6 +24,31 @@ public class AdminMenu {
     }
 
     public void createMentor() {
+        try {
+            System.out.println("***CREAR UN TUTOR***");
+
+            System.out.print("Ingrese nombre: ");
+            String mentorName = this.scanner.next();
+
+            System.out.print("Ingrese apellido: ");
+            String mentorSurname = this.scanner.next();
+
+            System.out.print("Ingrese email: ");
+            String mentorEmail = this.scanner.next();
+
+            System.out.print("Ingrese matricula: ");
+            String mentorTuition = this.scanner.next();
+
+            Mentor mentor = this.mentorCreator.create(
+                    mentorName, mentorSurname, mentorEmail, mentorTuition);
+
+            System.out.println("Tutor registrado exitosamente!");
+
+            System.out.printf("Id: %s, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
+                    mentor.getMentorID(), mentor.getName(), mentor.getSurname(), mentor.getEmail(), mentor.getTuition(), mentor.getRegistrationDate().toString());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public void createCourse() {
