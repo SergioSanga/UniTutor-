@@ -2,6 +2,8 @@ package org.grupo3.contexts.unitutor.course.application;
 import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
 
+import java.util.regex.Pattern;
+
 public class CourseCreator {
     public final CourseRepository repository;
 
@@ -31,7 +33,8 @@ public class CourseCreator {
     }
 
     private void validateCode(String code) {
-        if (code == null || !code.matches("^[A-Za-z0-9]$")) {
+        Pattern pattern = Pattern.compile("^[A-Z]{3}[1-9]{3}$");
+        if (code == null || !pattern.matcher(code).matches()) {
             throw new IllegalArgumentException("The code is invalid.");
         }
     }
