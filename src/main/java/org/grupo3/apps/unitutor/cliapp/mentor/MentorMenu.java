@@ -9,7 +9,6 @@ import org.grupo3.contexts.unitutor.mentoring.application.MentoringCreator;
 import org.grupo3.contexts.unitutor.mentoring.domain.Mentoring;
 import org.grupo3.contexts.unitutor.mentoring.infrastructure.MySQLMentoringRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -41,7 +40,7 @@ public class MentorMenu {
             String mentoringModality = this.scanner.next();
 
             System.out.println("Ingrese el numero de sala");
-            Integer mentoringRoom = this.scanner.next();
+            Integer mentoringRoom = this.scanner.nextInt();
 
             System.out.println("Ingrese el link de la reunion");
             String mentoringMeetingLink = this.scanner.next();
