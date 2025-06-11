@@ -2,6 +2,7 @@ package org.grupo3.apps.unitutor.cliapp;
 
 import org.grupo3.apps.unitutor.cliapp.admin.AdminMenu;
 import org.grupo3.apps.unitutor.cliapp.mentor.MentorMenu;
+import org.grupo3.apps.unitutor.cliapp.student.StudentMenu;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,12 +13,14 @@ public class MainMenu {
     private final Map<Integer, String> actions;
     private final AdminMenu adminMenu;
     private final MentorMenu mentorMenu;
+    private final StudentMenu studentMenu;
 
     private MainMenu(Scanner scanner, Map<Integer, String> actions) {
         this.scanner = scanner;
         this.actions = actions;
         this.adminMenu = new AdminMenu(this.scanner);
         this.mentorMenu = new MentorMenu(this.scanner);
+        this.studentMenu = new StudentMenu(this.scanner);
     }
 
     public static MainMenu create() {
@@ -65,10 +68,10 @@ public class MainMenu {
                         mentorMenu.createMentoring();
                     }
                     if (action.equals("CREATE-STD-CRS")) {
-                        System.out.println("Llamar a studentMenu.createStudentCourse()");
+                        studentMenu.createStudentCourse();
                     }
                     if (action.equals("CREATE-STD-MNTRNG")) {
-                        System.out.println("Llamar a studentMenu.createStudentMentoring()");
+                        studentMenu.createStudentMentoring();
                     }
                 } else {
                     System.out.println("Opción inválida. Intente nuevamente.");
