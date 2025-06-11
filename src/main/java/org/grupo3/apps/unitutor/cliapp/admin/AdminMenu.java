@@ -45,7 +45,7 @@ public class AdminMenu {
 
             System.out.println("Tutor registrado exitosamente!");
 
-            System.out.printf("Id: %s, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
+            System.out.printf("Id: %d, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
                     mentor.getMentorID(), mentor.getName(), mentor.getSurname(), mentor.getEmail(), mentor.getTuition(), mentor.getRegistrationDate().toString());
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -56,7 +56,6 @@ public class AdminMenu {
     }
 
     public void createStudent() {
-
         try {
             System.out.println("***CREAR UN ESTUDIANTE***");
 
@@ -69,14 +68,14 @@ public class AdminMenu {
             System.out.print("Ingrese email: ");
             String studentEmail = this.scanner.next();
 
-            System.out.print("Ingrese el registro de estudiante: ");
+            System.out.print("Ingrese el legajo: ");
             String studentRecord = this.scanner.next();
 
             Student student = this.studentCreator.create(studentName, studentSurname, studentEmail, studentRecord);
 
             System.out.println("Estudiante registrado exitosamente!");
 
-            System.out.printf("Id: %s, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
+            System.out.printf("Id: %d, Nombre: %s, Apellido: %s, Email: %s, Legajo: %s, Fecha de Registro: %s\n",
                     student.getStudentId(), student.getName(), student.getSurname(), student.getEmail(), student.getRecord(), student.getRegistrationDate().toString());
         } catch (Exception e) {
             System.out.println(e.getMessage());
