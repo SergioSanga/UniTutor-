@@ -48,7 +48,7 @@ public class MentorMenu {
             List<Course> courses = this.allCoursesSearcher.searchAll();
 
             for (Course course : courses) {
-                System.out.printf("Id: %d, Nombre: %S, Codigo: %s, Año: %d, Semestre: %d, Módulo: %d, Créditos: %d\\n\"," +
+                System.out.printf("Id: %d, Nombre: %s, Codigo: %s, Año: %d, Semestre: %d, Módulo: %d, Créditos: %d\n",
                         course.getId(), course.getName(), course.getCode(), course.getYear(), course.getSemester(), course.getModule(), course.getCredits());
             }
 
@@ -59,7 +59,7 @@ public class MentorMenu {
 
             System.out.println("Tutoria registrada exitosamente");
 
-            System.out.printf("Id: %d, Nombre: %s, Modalidad: %s, Sala: %d, Link de Reunión: %s\n", +
+            System.out.printf("Id: %d, Nombre: %s, Modalidad: %s, Sala: %d, Link de Reunión: %s\n",
                     mentoring.getMentoringId(), mentoring.getName(), mentoring.getModality(), mentoring.getRoom(), mentoring.getMeetingLink());
         } catch (Exception e) {
             System.out.println(e.getMessage());
