@@ -6,6 +6,7 @@ import org.grupo3.contexts.unitutor.mentor.application.MentorCreator;
 import org.grupo3.contexts.unitutor.mentor.domain.Mentor;
 import org.grupo3.contexts.unitutor.mentor.infrastructure.MySQLMentorRepository;
 import org.grupo3.contexts.unitutor.student.application.StudentCreator;
+import org.grupo3.contexts.unitutor.student.domain.Student;
 import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
 
 import java.util.Scanner;
@@ -55,5 +56,30 @@ public class AdminMenu {
     }
 
     public void createStudent() {
+
+        try {
+            System.out.println("***CREAR UN ESTUDIANTE***");
+
+            System.out.print("Ingrese nombre: ");
+            String studentName = this.scanner.next();
+
+            System.out.print("Ingrese apellido: ");
+            String studentSurname = this.scanner.next();
+
+            System.out.print("Ingrese email: ");
+            String studentEmail = this.scanner.next();
+
+            System.out.print("Ingrese el registro de estudiante: ");
+            String studentRecord = this.scanner.next();
+
+            Student student = this.studentCreator.create(studentName, studentSurname, studentEmail, studentRecord);
+
+            System.out.println("Estudiante registrado exitosamente!");
+
+            System.out.printf("Id: %s, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
+                    student.getStudentId(), student.getName(), student.getSurname(), student.getEmail(), student.getRecord(), student.getRegistrationDate().toString());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
