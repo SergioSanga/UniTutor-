@@ -1,6 +1,7 @@
 package org.grupo3.apps.unitutor.cliapp.student;
 
 import org.grupo3.contexts.unitutor.course.application.AllCoursesSearcher;
+import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 import org.grupo3.contexts.unitutor.mentoring.application.AllMentoringSearcher;
 import org.grupo3.contexts.unitutor.mentoring.domain.Mentoring;
@@ -34,6 +35,28 @@ public class StudentMenu {
     }
 
     public void createStudentCourse() {
+        try {
+            System.out.print("Por favor, ingrese su legajo como estudiante: ");
+            String studentRecord = this.scanner.next();
+
+            System.out.println("*** MATERIAS DISPONIBLES ***");
+            List<Course> courses = this.allCoursesSearcher.searchAll();
+
+            for (Course course : courses) {
+                System.out.printf("ID: %d, Nombre: %s, Codigo: %s, Año: %d, Modulo: %d, Semestre: %d, Creditos: %d \n",
+                        course.getId(), course.getName(), course.getCode(), course.getYear(), course.getModule(), course.getSemester(), course.getCredits());
+            }
+
+            System.out.print("Por favor, ingrese el ID de la materia en la que desea registrarse: ");
+            int courseId = this.scanner.nextInt();
+
+            this.studentCourseCreator.create(studentRecord, courseId);
+
+            System.out.println("Te has inscripto en la materia exitosamente!");
+
+        } catch (Exception e) {
+            System.out.println("Ha ocurrido un error" + e.getMessage());
+        }
     }
 
     public void createStudentMentoring() {
@@ -41,7 +64,7 @@ public class StudentMenu {
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
-            System.out.println("*** LISTA DE TUTORÍAS DISPONIBLES ***");
+            System.out.println("*** TUTORÍAS DISPONIBLES ***");
             List<Mentoring> mentorings = this.allMentoringSearcher.searchAll();
 
             for (Mentoring mentoring : mentorings) {
