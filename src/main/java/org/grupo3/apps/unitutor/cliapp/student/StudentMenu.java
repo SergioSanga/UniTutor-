@@ -43,16 +43,16 @@ public class StudentMenu {
             List<Course> courses = this.allCoursesSearcher.searchAll();
 
             for (Course course : courses) {
-                System.out.printf("Id: %d, Nombre: %s, Codigo: %s, Año: %d, Modulo: %d, Semestre: %d, Creditos: %d \n" +
+                System.out.printf("ID: %d, Nombre: %s, Codigo: %s, Año: %d, Modulo: %d, Semestre: %d, Creditos: %d \n",
                         course.getId(), course.getName(), course.getCode(), course.getYear(), course.getModule(), course.getSemester(), course.getCredits());
             }
 
-            System.out.println("Ingrese el id de la materia en la que desea registrarse");
-            Integer courseId = this.scanner.nextInt();
+            System.out.print("Por favor, ingrese el ID de la materia en la que desea registrarse: ");
+            int courseId = this.scanner.nextInt();
 
             this.studentCourseCreator.create(studentRecord, courseId);
 
-            System.out.println("Te has registrado exitosamente");
+            System.out.println("Te has inscripto en la materia exitosamente!");
 
         } catch (Exception e) {
             System.out.println("Ha ocurrido un error" + e.getMessage());
@@ -64,7 +64,7 @@ public class StudentMenu {
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
-            System.out.println("*** LISTA DE TUTORÍAS DISPONIBLES ***");
+            System.out.println("*** TUTORÍAS DISPONIBLES ***");
             List<Mentoring> mentorings = this.allMentoringSearcher.searchAll();
 
             for (Mentoring mentoring : mentorings) {
