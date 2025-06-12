@@ -1,6 +1,7 @@
 package org.grupo3.apps.unitutor.cliapp.admin;
 
 import org.grupo3.contexts.unitutor.course.application.CourseCreator;
+import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 import org.grupo3.contexts.unitutor.mentor.application.MentorCreator;
 import org.grupo3.contexts.unitutor.mentor.domain.Mentor;
@@ -53,7 +54,45 @@ public class AdminMenu {
     }
 
     public void createCourse() {
+        try {
+            System.out.println("***CREAR UNA MATERIA***");
+
+            System.out.print("Ingrese el nombre de la materia: ");
+            String name = this.scanner.next();
+
+            System.out.print("Ingrese el código de la materia (formato ABC123): ");
+            String code = this.scanner.next();
+
+            System.out.print("Ingrese el año en que se cursa (>= 2025): ");
+            int year = this.scanner.nextInt();
+
+            System.out.print("Ingrese el módulo (>= 1): ");
+            int module = this.scanner.nextInt();
+
+            System.out.print("Ingrese el semestre (1 o 2): ");
+            int semester = this.scanner.nextInt();
+
+            System.out.print("Ingrese la cantidad de créditos (>= 1): ");
+            int credits = this.scanner.nextInt();
+
+            Course course = this.courseCreator.create(name, code, year, module, semester, credits);
+
+            System.out.println("Materia registrada exitosamente!");
+            System.out.printf(
+                    "Nombre: %s, Código: %s, Año: %d, Módulo: %d, Semestre: %d, Créditos: %d\n",
+                    course.getName(),
+                    course.getCode(),
+                    course.getYear(),
+                    course.getModule(),
+                    course.getSemester(),
+                    course.getCredits()
+            );
+
+        } catch (Exception e) {
+            System.out.println("Error al crear la materia: " + e.getMessage());
+        }
     }
+
 
     public void createStudent() {
         try {
