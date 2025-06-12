@@ -3,6 +3,7 @@ package org.grupo3.apps.unitutor.cliapp.student;
 import org.grupo3.contexts.unitutor.course.application.AllCoursesSearcher;
 import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 import org.grupo3.contexts.unitutor.mentoring.application.AllMentoringSearcher;
+import org.grupo3.contexts.unitutor.mentoring.domain.Mentoring;
 import org.grupo3.contexts.unitutor.mentoring.infrastructure.MySQLMentoringRepository;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
@@ -12,6 +13,7 @@ import org.grupo3.contexts.unitutor.studentcourse.application.StudentCourseCreat
 import org.grupo3.contexts.unitutor.studentcourse.infrastructure.MySQLStudentCourseRepository;
 
 import java.util.Scanner;
+import java.util.List;
 
 public class StudentMenu {
     private final Scanner scanner;
@@ -35,5 +37,26 @@ public class StudentMenu {
     }
 
     public void createStudentMentoring() {
+        try {
+            System.out.print("Por favor, ingrese su legajo como estudiante: ");
+            String studentRecord = this.scanner.next();
+
+            System.out.println("*** LISTA DE TUTORÍAS DISPONIBLES ***");
+            List<Mentoring> mentorings = this.allMentoringSearcher.searchAll();
+
+            for (Mentoring mentoring : mentorings) {
+                System.out.printf("ID: %d, Nombre: %s, Modalidad: %s, Sala: %d, Link de la reunion: %s\n",
+                        mentoring.getMentoringId(), mentoring.getName(), mentoring.getModality(), mentoring.getRoom(), mentoring.getMeetingLink());
+            }
+
+            System.out.print("Por favor, ingrese el ID de la tutoría a la que desea agendarse: ");
+            int mentoringId = this.scanner.nextInt();
+
+            this.studentMentoringCreator.create(studentRecord, mentoringId);
+
+            System.out.println("La tutoría ha sido agendada exitosamente!");
+        } catch (Exception e) {
+            System.out.println("Ha ocurrido un error: " + e.getMessage());
+        }
     }
 }
