@@ -47,10 +47,10 @@ public class MentorMenu {
             Course course = this.byCodeCourseFinder.findCourseByCode(courseCode);
 
             System.out.print("Ingrese el nombre de la tutoria: ");
-            String mentoringName = this.scanner.next();
+            String mentoringName = this.scanner.nextLine();
 
             System.out.print("Ingrese la modalidad: ");
-            String mentoringModality = this.scanner.next();
+            String mentoringModality = this.scanner.nextLine();
 
             System.out.print("Ingrese el numero de sala: ");
             Integer mentoringRoom = this.scanner.nextInt();

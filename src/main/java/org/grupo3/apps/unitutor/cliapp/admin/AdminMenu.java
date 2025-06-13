@@ -30,10 +30,10 @@ public class AdminMenu {
             System.out.println("***CREAR UN TUTOR***");
 
             System.out.print("Ingrese nombre: ");
-            String mentorName = this.scanner.next();
+            String mentorName = this.scanner.nextLine();
 
             System.out.print("Ingrese apellido: ");
-            String mentorSurname = this.scanner.next();
+            String mentorSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
             String mentorEmail = this.scanner.next();
@@ -57,7 +57,7 @@ public class AdminMenu {
             System.out.println("***CREAR UNA MATERIA***");
 
             System.out.print("Ingrese el nombre: ");
-            String name = this.scanner.next();
+            String name = this.scanner.nextLine();
 
             System.out.print("Ingrese el código (formato ABC123): ");
             String code = this.scanner.next();
@@ -91,10 +91,10 @@ public class AdminMenu {
             System.out.println("***CREAR UN ESTUDIANTE***");
 
             System.out.print("Ingrese nombre: ");
-            String studentName = this.scanner.next();
+            String studentName = this.scanner.nextLine();
 
             System.out.print("Ingrese apellido: ");
-            String studentSurname = this.scanner.next();
+            String studentSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
             String studentEmail = this.scanner.next();
