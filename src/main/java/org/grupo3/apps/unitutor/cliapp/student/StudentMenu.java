@@ -36,10 +36,13 @@ public class StudentMenu {
 
     public void createStudentCourse() {
         try {
+            System.out.println("***INSCRIBIRSE EN UNA MATERIA***");
+
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
             System.out.println("*** MATERIAS DISPONIBLES ***");
+
             List<Course> courses = this.allCoursesSearcher.searchAll();
 
             for (Course course : courses) {
@@ -52,7 +55,7 @@ public class StudentMenu {
 
             this.studentCourseCreator.create(studentRecord, courseId);
 
-            System.out.println("Te has inscripto en la materia exitosamente!");
+            System.out.println("¡Te has inscripto en la materia exitosamente!");
 
         } catch (Exception e) {
             System.out.println("Ha ocurrido un error" + e.getMessage());
@@ -61,10 +64,12 @@ public class StudentMenu {
 
     public void createStudentMentoring() {
         try {
+            System.out.println("***INSCRIBIRSE EN UNA TUTORIA***");
+
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
-            System.out.println("*** TUTORÍAS DISPONIBLES ***");
+            System.out.println("*** TUTORIAS DISPONIBLES ***");
             List<Mentoring> mentorings = this.allMentoringSearcher.searchAll();
 
             for (Mentoring mentoring : mentorings) {
@@ -77,7 +82,7 @@ public class StudentMenu {
 
             this.studentMentoringCreator.create(studentRecord, mentoringId);
 
-            System.out.println("La tutoría ha sido agendada exitosamente!");
+            System.out.println("¡Te has agendado en la tutoria exitosamente!");
         } catch (Exception e) {
             System.out.println("Ha ocurrido un error: " + e.getMessage());
         }

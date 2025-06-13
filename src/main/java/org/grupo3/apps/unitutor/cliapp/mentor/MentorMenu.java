@@ -28,22 +28,24 @@ public class MentorMenu {
 
     public void createMentoring() {
         try {
-            System.out.println("Ingrese la matricula del tutor: ");
-            String mentorTution = this.scanner.next();
-
             System.out.println("***CREAR UNA TUTORIA***");
 
-            System.out.println("Ingrese el nombte de la tutoria");
-            String mentorigName = this.scanner.next();
+            System.out.print("Ingrese la matricula del tutor: ");
+            String mentorTuition = this.scanner.next();
 
-            System.out.println("Ingrese la modalidad de la tutoria");
+            System.out.print("Ingrese el nombre de la tutoria: ");
+            String mentoringName = this.scanner.next();
+
+            System.out.print("Ingrese la modalidad: ");
             String mentoringModality = this.scanner.next();
 
-            System.out.println("Ingrese el numero de sala");
+            System.out.print("Ingrese el numero de sala: ");
             Integer mentoringRoom = this.scanner.nextInt();
 
-            System.out.println("Ingrese el link de la reunion");
+            System.out.print("Ingrese el link de la reunion: ");
             String mentoringMeetingLink = this.scanner.next();
+
+            System.out.println("*** MATERIAS DISPONIBLES ***");
 
             List<Course> courses = this.allCoursesSearcher.searchAll();
 
@@ -52,17 +54,17 @@ public class MentorMenu {
                         course.getId(), course.getName(), course.getCode(), course.getYear(), course.getSemester(), course.getModule(), course.getCredits());
             }
 
-            System.out.println("Ingrese el codigo de la materia: ");
+            System.out.print("Ingrese el codigo de la materia: ");
             String courseCode = this.scanner.next();
 
-            Mentoring mentoring = this.mentoringCreator.create(mentorigName, mentoringModality, mentoringRoom, mentoringMeetingLink, mentorTution, courseCode);
+            Mentoring mentoring = this.mentoringCreator.create(mentoringName, mentoringModality, mentoringRoom, mentoringMeetingLink, mentorTuition, courseCode);
 
-            System.out.println("Tutoria registrada exitosamente");
+            System.out.println("¡Tutoria registrada exitosamente!");
 
             System.out.printf("Id: %d, Nombre: %s, Modalidad: %s, Sala: %d, Link de Reunión: %s\n",
                     mentoring.getMentoringId(), mentoring.getName(), mentoring.getModality(), mentoring.getRoom(), mentoring.getMeetingLink());
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error al crear la tutoria: " + e.getMessage());
         }
     }
 }
