@@ -1,8 +1,5 @@
 package org.grupo3.contexts.unitutor.student_course.application;
 
-import org.grupo3.contexts.unitutor.student.domain.ByRecordStudentFinder;
-import org.grupo3.contexts.unitutor.student.domain.Student;
-import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 import org.grupo3.contexts.unitutor.student_course.domain.StudentCourse;
 import org.grupo3.contexts.unitutor.student_course.domain.StudentCourseRepository;
 
@@ -10,27 +7,23 @@ import java.time.LocalDateTime;
 
 public class StudentCourseCreator {
     private final StudentCourseRepository repository;
-    private final ByRecordStudentFinder studentRepository;
 
-    public StudentCourseCreator(StudentCourseRepository repository, StudentRepository studentRepository) {
+    public StudentCourseCreator(StudentCourseRepository repository) {
         this.repository = repository;
-        this.studentRepository = new ByRecordStudentFinder(studentRepository);
     }
 
-    public StudentCourse create(String record, int courseId) {
-        this.validateRecord(record);
+    public StudentCourse create(Integer studentId, int courseId) {
+        this.validateStudentId(studentId);
         this.validateCourseId(courseId);
 
-        Student student = this.studentRepository.findByRecord(record);
-
-        StudentCourse studentCourseWithoutId = StudentCourse.create(student.getStudentId(), courseId, LocalDateTime.now());
+        StudentCourse studentCourseWithoutId = StudentCourse.create(studentId, courseId, LocalDateTime.now());
 
         return this.repository.save(studentCourseWithoutId);
     }
 
-    private void validateRecord(String record) {
-        if (record == null || record.trim().isEmpty()) {
-            throw new IllegalArgumentException("The record is invalid.");
+    private void validateStudentId(Integer studentId) {
+        if (studentId < 1) {
+            throw new IllegalArgumentException("The student id is invalid.");
         }
     }
 

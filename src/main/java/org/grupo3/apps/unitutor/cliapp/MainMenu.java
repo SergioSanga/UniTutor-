@@ -12,11 +12,18 @@ import org.grupo3.contexts.unitutor.mentor.application.MentorCreator;
 import org.grupo3.contexts.unitutor.mentor.application.ByTuitionMentorFinder;
 import org.grupo3.contexts.unitutor.mentor.domain.MentorRepository;
 import org.grupo3.contexts.unitutor.mentor.infrastructure.MySQLMentorRepository;
+import org.grupo3.contexts.unitutor.mentoring.application.AllMentoringSearcher;
 import org.grupo3.contexts.unitutor.mentoring.application.MentoringCreator;
+import org.grupo3.contexts.unitutor.mentoring.domain.MentoringRepository;
 import org.grupo3.contexts.unitutor.mentoring.infrastructure.MySQLMentoringRepository;
 import org.grupo3.contexts.unitutor.student.application.StudentCreator;
+import org.grupo3.contexts.unitutor.student.application.ByRecordStudentFinder;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
+import org.grupo3.contexts.unitutor.student_course.application.StudentCourseCreator;
+import org.grupo3.contexts.unitutor.student_course.infrastructure.MySQLStudentCourseRepository;
+import org.grupo3.contexts.unitutor.student_mentoring.application.StudentMentoringCreator;
+import org.grupo3.contexts.unitutor.student_mentoring.infrastructure.MySQLStudentMentoringRepository;
 
 import java.util.Scanner;
 
@@ -39,19 +46,25 @@ public class MainMenu {
         MentorRepository mentorRepository = new MySQLMentorRepository();
         CourseRepository courseRepository = new MySQLCourseRepository();
         StudentRepository studentRepository = new MySQLStudentRepository();
+        MentoringRepository mentoringRepository = new MySQLMentoringRepository();
 
         MentorCreator mentorCreator = new MentorCreator(mentorRepository);
         CourseCreator courseCreator = new CourseCreator(courseRepository);
         StudentCreator studentCreator = new StudentCreator(studentRepository);
-        MentoringCreator mentoringCreator = new MentoringCreator(new MySQLMentoringRepository());
+        MentoringCreator mentoringCreator = new MentoringCreator(mentoringRepository);
+
+        StudentCourseCreator studentCourseCreator = new StudentCourseCreator(new MySQLStudentCourseRepository());
+        StudentMentoringCreator studentMentoringCreator = new StudentMentoringCreator(new MySQLStudentMentoringRepository());
 
         AllCoursesSearcher allCoursesSearcher = new AllCoursesSearcher(courseRepository);
         ByTuitionMentorFinder byTuitionMentorFinder = new ByTuitionMentorFinder(mentorRepository);
         ByCodeCourseFinder byCodeCourseFinder = new ByCodeCourseFinder(courseRepository);
+        ByRecordStudentFinder byRecordStudentFinder = new ByRecordStudentFinder(studentRepository);
+        AllMentoringSearcher allMentoringSearcher = new AllMentoringSearcher(mentoringRepository);
 
         AdminMenu adminMenu = new AdminMenu(scanner, mentorCreator, courseCreator, studentCreator);
         MentorMenu mentorMenu = new MentorMenu(scanner, byTuitionMentorFinder, allCoursesSearcher, byCodeCourseFinder, mentoringCreator);
-        StudentMenu studentMenu = new StudentMenu(scanner);
+        StudentMenu studentMenu = new StudentMenu(scanner, allCoursesSearcher, byRecordStudentFinder, studentCourseCreator, allMentoringSearcher, studentMentoringCreator);
 
         return new MainMenu(scanner, adminMenu, mentorMenu, studentMenu);
     }
