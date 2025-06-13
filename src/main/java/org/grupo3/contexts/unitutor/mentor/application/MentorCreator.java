@@ -18,7 +18,7 @@ public class MentorCreator {
         validateTuition(tuition);
 
         Mentor mentorWithoutId = Mentor.createWithoutId(name, surname, email, tuition, LocalDate.now());
-        System.out.println(mentorWithoutId);
+
         return repository.save(mentorWithoutId);
     }
 

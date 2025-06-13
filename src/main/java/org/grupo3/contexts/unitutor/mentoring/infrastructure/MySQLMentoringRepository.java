@@ -11,11 +11,12 @@ import java.util.List;
 public class MySQLMentoringRepository implements MentoringRepository {
     @Override
     public Mentoring save(Mentoring mentoring) {
+        Connection connection = null;
         try {
             String sql = "INSERT INTO Mentoring(name, modality, room, meeting_link, mentor_id, course_id) VALUES (?, ?, ?, ?, ?, ?)";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
             statement.setString(1, mentoring.getName());
             statement.setString(2, mentoring.getModality());
@@ -32,18 +33,21 @@ public class MySQLMentoringRepository implements MentoringRepository {
             }
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return mentoring;
     }
 
     @Override
     public List<Mentoring> searchAllMentorings() {
+        Connection connection = null;
         List<Mentoring> mentorings = new LinkedList<>();
         try {
             String sql = "SELECT * FROM Mentoring";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             ResultSet results = statement.executeQuery();
 
@@ -53,20 +57,16 @@ public class MySQLMentoringRepository implements MentoringRepository {
 
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return mentorings;
    }
 
     private Mentoring toMentoring(ResultSet resultSet) throws SQLException {
         return Mentoring.createWithId(
-                resultSet.getInt(1),
-                resultSet.getString(2),
-                resultSet.getString(3),
-                resultSet.getInt(4),
-                resultSet.getString(5),
-                resultSet.getInt(6),
-                resultSet.getInt(7)
-        );
+                resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3),
+                resultSet.getInt(4), resultSet.getString(5), resultSet.getInt(6), resultSet.getInt(7));
     }
 
 }

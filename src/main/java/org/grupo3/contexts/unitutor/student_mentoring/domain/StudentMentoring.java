@@ -1,4 +1,4 @@
-package org.grupo3.contexts.unitutor.studentMentoring.domain;
+package org.grupo3.contexts.unitutor.student_mentoring.domain;
 
 import java.time.LocalDateTime;
 

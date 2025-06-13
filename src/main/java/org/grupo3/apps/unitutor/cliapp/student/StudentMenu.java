@@ -2,47 +2,44 @@ package org.grupo3.apps.unitutor.cliapp.student;
 
 import org.grupo3.contexts.unitutor.course.application.AllCoursesSearcher;
 import org.grupo3.contexts.unitutor.course.domain.Course;
-import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 import org.grupo3.contexts.unitutor.mentoring.application.AllMentoringSearcher;
 import org.grupo3.contexts.unitutor.mentoring.domain.Mentoring;
-import org.grupo3.contexts.unitutor.mentoring.infrastructure.MySQLMentoringRepository;
-import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
-import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
-import org.grupo3.contexts.unitutor.studentMentoring.application.StudentMentoringCreator;
-import org.grupo3.contexts.unitutor.studentMentoring.infrastructure.MySQLStudentMentoringRepository;
-import org.grupo3.contexts.unitutor.studentcourse.application.StudentCourseCreator;
-import org.grupo3.contexts.unitutor.studentcourse.infrastructure.MySQLStudentCourseRepository;
+import org.grupo3.contexts.unitutor.student.application.ByRecordStudentFinder;
+import org.grupo3.contexts.unitutor.student.domain.Student;
+import org.grupo3.contexts.unitutor.student_mentoring.application.StudentMentoringCreator;
+import org.grupo3.contexts.unitutor.student_course.application.StudentCourseCreator;
 
 import java.util.Scanner;
-import java.util.List;
 
 public class StudentMenu {
     private final Scanner scanner;
     private final AllCoursesSearcher allCoursesSearcher;
+    private final ByRecordStudentFinder byRecordStudentFinder;
     private final StudentCourseCreator studentCourseCreator;
     private final AllMentoringSearcher allMentoringSearcher;
     private final StudentMentoringCreator studentMentoringCreator;
 
-    public StudentMenu(Scanner scanner) {
+    public StudentMenu(Scanner scanner, AllCoursesSearcher allCoursesSearcher, ByRecordStudentFinder byRecordStudentFinder, StudentCourseCreator studentCourseCreator, AllMentoringSearcher allMentoringSearcher, StudentMentoringCreator studentMentoringCreator) {
         this.scanner = scanner;
-
-        StudentRepository studentRepository = new MySQLStudentRepository();
-
-        this.allCoursesSearcher = new AllCoursesSearcher(new MySQLCourseRepository());
-        this.studentCourseCreator = new StudentCourseCreator(new MySQLStudentCourseRepository(), studentRepository);
-        this.allMentoringSearcher = new AllMentoringSearcher(new MySQLMentoringRepository());
-        this.studentMentoringCreator = new StudentMentoringCreator(new MySQLStudentMentoringRepository(), studentRepository);
+        this.allCoursesSearcher = allCoursesSearcher;
+        this.byRecordStudentFinder = byRecordStudentFinder;
+        this.studentCourseCreator = studentCourseCreator;
+        this.allMentoringSearcher = allMentoringSearcher;
+        this.studentMentoringCreator = studentMentoringCreator;
     }
 
     public void createStudentCourse() {
         try {
+            System.out.println("***INSCRIBIRSE EN UNA MATERIA***");
+
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
-            System.out.println("*** MATERIAS DISPONIBLES ***");
-            List<Course> courses = this.allCoursesSearcher.searchAll();
+            Student student = byRecordStudentFinder.findByRecord(studentRecord);
 
-            for (Course course : courses) {
+            System.out.println("*** MATERIAS DISPONIBLES ***");
+
+            for (Course course : this.allCoursesSearcher.searchAll()) {
                 System.out.printf("ID: %d, Nombre: %s, Codigo: %s, Año: %d, Modulo: %d, Semestre: %d, Creditos: %d \n",
                         course.getId(), course.getName(), course.getCode(), course.getYear(), course.getModule(), course.getSemester(), course.getCredits());
             }
@@ -50,24 +47,26 @@ public class StudentMenu {
             System.out.print("Por favor, ingrese el ID de la materia en la que desea registrarse: ");
             int courseId = this.scanner.nextInt();
 
-            this.studentCourseCreator.create(studentRecord, courseId);
+            this.studentCourseCreator.create(student.getStudentId(), courseId);
 
-            System.out.println("Te has inscripto en la materia exitosamente!");
-
+            System.out.println("¡Te has inscripto en la materia exitosamente!");
         } catch (Exception e) {
-            System.out.println("Ha ocurrido un error" + e.getMessage());
+            System.out.println("Ha ocurrido un error: " + e.getMessage());
         }
     }
 
     public void createStudentMentoring() {
         try {
+            System.out.println("***INSCRIBIRSE EN UNA TUTORIA***");
+
             System.out.print("Por favor, ingrese su legajo como estudiante: ");
             String studentRecord = this.scanner.next();
 
-            System.out.println("*** TUTORÍAS DISPONIBLES ***");
-            List<Mentoring> mentorings = this.allMentoringSearcher.searchAll();
+            Student student = byRecordStudentFinder.findByRecord(studentRecord);
 
-            for (Mentoring mentoring : mentorings) {
+            System.out.println("*** TUTORIAS DISPONIBLES ***");
+
+            for (Mentoring mentoring : this.allMentoringSearcher.searchAll()) {
                 System.out.printf("ID: %d, Nombre: %s, Modalidad: %s, Sala: %d, Link de la reunion: %s\n",
                         mentoring.getMentoringId(), mentoring.getName(), mentoring.getModality(), mentoring.getRoom(), mentoring.getMeetingLink());
             }
@@ -75,9 +74,9 @@ public class StudentMenu {
             System.out.print("Por favor, ingrese el ID de la tutoría a la que desea agendarse: ");
             int mentoringId = this.scanner.nextInt();
 
-            this.studentMentoringCreator.create(studentRecord, mentoringId);
+            this.studentMentoringCreator.create(student.getStudentId(), mentoringId);
 
-            System.out.println("La tutoría ha sido agendada exitosamente!");
+            System.out.println("¡Te has agendado en la tutoria exitosamente!");
         } catch (Exception e) {
             System.out.println("Ha ocurrido un error: " + e.getMessage());
         }

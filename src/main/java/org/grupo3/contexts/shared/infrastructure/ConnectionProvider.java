@@ -11,7 +11,6 @@ public class ConnectionProvider {
     private static String user;
     private static String password;
     private static String className;
-    private static Connection connection;
 
     static {
         Properties properties = new Properties();
@@ -29,13 +28,19 @@ public class ConnectionProvider {
     public static Connection getConnection() {
         try {
             Class.forName(className);
-            if (connection == null) {
-                connection = DriverManager.getConnection(url, user, password);
-            }
-            return connection;
+            return DriverManager.getConnection(url, user, password);
         } catch (ClassNotFoundException | SQLException e) {
             throw new RuntimeException("Failed to get database connection.", e);
         }
     }
 
+    public static void freeConnection(Connection connection) {
+        try {
+            if (!(connection == null) && !connection.isClosed()) {
+                connection.close();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to free database connection.", e);
+        }
+    }
 }
