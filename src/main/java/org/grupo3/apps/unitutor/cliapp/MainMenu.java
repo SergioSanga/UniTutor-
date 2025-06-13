@@ -43,14 +43,30 @@ public class MainMenu {
             option = this.scanner.nextInt();
 
             switch (option) {
-                case 1: adminMenu.createMentor();
-                case 2: adminMenu.createCourse();
-                case 3: adminMenu.createStudent();
-                case 4: mentorMenu.createMentoring();
-                case 5: studentMenu.createStudentCourse();
-                case 6: studentMenu.createStudentMentoring();
-                case 0: System.out.println("¡Adiós! Gracias por utilizar UniTutor.");
-                default: System.out.println("Opción incorrecta. Intente nuevamente.");
+                case 1:
+                    adminMenu.createMentor();
+                    break;
+                case 2:
+                    adminMenu.createCourse();
+                    break;
+                case 3:
+                    adminMenu.createStudent();
+                    break;
+                case 4:
+                    mentorMenu.createMentoring();
+                    break;
+                case 5:
+                    studentMenu.createStudentCourse();
+                    break;
+                case 6:
+                    studentMenu.createStudentMentoring();
+                    break;
+                case 0:
+                    System.out.println("¡Adiós! Gracias por utilizar UniTutor.");
+                    break;
+                default:
+                    System.out.println("Opción incorrecta. Intente nuevamente.");
+                    break;
             }
         } while (option != 0);
     }
