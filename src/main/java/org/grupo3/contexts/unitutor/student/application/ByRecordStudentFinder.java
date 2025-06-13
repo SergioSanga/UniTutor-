@@ -1,4 +1,8 @@
-package org.grupo3.contexts.unitutor.student.domain;
+package org.grupo3.contexts.unitutor.student.application;
+
+import org.grupo3.contexts.unitutor.student.domain.Student;
+import org.grupo3.contexts.unitutor.student.domain.StudentDoesNotExist;
+import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 
 public class ByRecordStudentFinder {
     private final StudentRepository studentRepository;

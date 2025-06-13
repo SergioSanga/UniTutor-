@@ -18,11 +18,11 @@ public class AdminMenu {
     private final CourseCreator courseCreator;
     private final StudentCreator studentCreator;
 
-    public AdminMenu(Scanner scanner) {
+    public AdminMenu(Scanner scanner, MentorCreator mentorCreator, CourseCreator courseCreator, StudentCreator studentCreator) {
         this.scanner = scanner;
-        this.mentorCreator = new MentorCreator(new MySQLMentorRepository());
-        this.courseCreator = new CourseCreator(new MySQLCourseRepository());
-        this.studentCreator = new StudentCreator(new MySQLStudentRepository());
+        this.mentorCreator = mentorCreator;
+        this.courseCreator = courseCreator;
+        this.studentCreator = studentCreator;
     }
 
     public void createMentor() {
@@ -30,10 +30,10 @@ public class AdminMenu {
             System.out.println("***CREAR UN TUTOR***");
 
             System.out.print("Ingrese nombre: ");
-            String mentorName = this.scanner.next();
+            String mentorName = this.scanner.nextLine();
 
             System.out.print("Ingrese apellido: ");
-            String mentorSurname = this.scanner.next();
+            String mentorSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
             String mentorEmail = this.scanner.next();
@@ -41,15 +41,14 @@ public class AdminMenu {
             System.out.print("Ingrese matricula: ");
             String mentorTuition = this.scanner.next();
 
-            Mentor mentor = this.mentorCreator.create(
-                    mentorName, mentorSurname, mentorEmail, mentorTuition);
+            Mentor mentor = this.mentorCreator.create(mentorName, mentorSurname, mentorEmail, mentorTuition);
 
-            System.out.println("Tutor registrado exitosamente!");
+            System.out.println("¡Tutor registrado exitosamente!");
 
             System.out.printf("Id: %d, Nombre: %s, Apellido: %s, Email: %s, Matrícula: %s, Fecha de Registro: %s\n",
                     mentor.getMentorID(), mentor.getName(), mentor.getSurname(), mentor.getEmail(), mentor.getTuition(), mentor.getRegistrationDate().toString());
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error al crear el tutor: " + e.getMessage());
         }
     }
 
@@ -57,37 +56,30 @@ public class AdminMenu {
         try {
             System.out.println("***CREAR UNA MATERIA***");
 
-            System.out.print("Ingrese el nombre de la materia: ");
-            String name = this.scanner.next();
+            System.out.print("Ingrese el nombre: ");
+            String name = this.scanner.nextLine();
 
-            System.out.print("Ingrese el código de la materia (formato ABC123): ");
+            System.out.print("Ingrese el código (formato ABC123): ");
             String code = this.scanner.next();
 
             System.out.print("Ingrese el año en que se cursa (>= 2025): ");
             int year = this.scanner.nextInt();
 
-            System.out.print("Ingrese el módulo (>= 1): ");
-            int module = this.scanner.nextInt();
-
             System.out.print("Ingrese el semestre (1 o 2): ");
             int semester = this.scanner.nextInt();
 
-            System.out.print("Ingrese la cantidad de créditos (>= 1): ");
+            System.out.print("Ingrese el módulo (>= 1): ");
+            int module = this.scanner.nextInt();
+
+            System.out.print("Ingrese los créditos (>= 1): ");
             int credits = this.scanner.nextInt();
 
             Course course = this.courseCreator.create(name, code, year, module, semester, credits);
 
-            System.out.println("Materia registrada exitosamente!");
-            System.out.printf(
-                    "Nombre: %s, Código: %s, Año: %d, Módulo: %d, Semestre: %d, Créditos: %d\n",
-                    course.getName(),
-                    course.getCode(),
-                    course.getYear(),
-                    course.getModule(),
-                    course.getSemester(),
-                    course.getCredits()
-            );
+            System.out.println("¡Materia registrada exitosamente!");
 
+            System.out.printf("Id: %d, Nombre: %s, Código: %s, Año: %d, Módulo: %d, Semestre: %d, Créditos: %d\n",
+                    course.getId(), course.getName(), course.getCode(), course.getYear(), course.getModule(), course.getSemester(), course.getCredits());
         } catch (Exception e) {
             System.out.println("Error al crear la materia: " + e.getMessage());
         }
@@ -99,10 +91,10 @@ public class AdminMenu {
             System.out.println("***CREAR UN ESTUDIANTE***");
 
             System.out.print("Ingrese nombre: ");
-            String studentName = this.scanner.next();
+            String studentName = this.scanner.nextLine();
 
             System.out.print("Ingrese apellido: ");
-            String studentSurname = this.scanner.next();
+            String studentSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
             String studentEmail = this.scanner.next();
@@ -112,12 +104,12 @@ public class AdminMenu {
 
             Student student = this.studentCreator.create(studentName, studentSurname, studentEmail, studentRecord);
 
-            System.out.println("Estudiante registrado exitosamente!");
+            System.out.println("¡Estudiante registrado exitosamente!");
 
             System.out.printf("Id: %d, Nombre: %s, Apellido: %s, Email: %s, Legajo: %s, Fecha de Registro: %s\n",
                     student.getStudentId(), student.getName(), student.getSurname(), student.getEmail(), student.getRecord(), student.getRegistrationDate().toString());
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error al crear el estudiante: " + e.getMessage());
         }
     }
 }

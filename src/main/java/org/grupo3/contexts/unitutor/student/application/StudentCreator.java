@@ -18,11 +18,7 @@ public class StudentCreator {
         validateEmail(email);
         validateRecord(record);
 
-        Student studentWithoutId = Student.createWithoutId(
-                name, surname, email, record, LocalDate.now()
-        );
-
-        System.out.println(studentWithoutId);
+        Student studentWithoutId = Student.createWithoutId(name, surname, email, record, LocalDate.now());
 
         return repository.save(studentWithoutId);
     }
