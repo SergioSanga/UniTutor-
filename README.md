@@ -18,6 +18,11 @@ mvn -U idea:idea
 ```console
 mvn clean install
 ```
+
+### What is UniTutor?
+
+UniTutor is a program that allows the management, creation, and modification of university tutors, students, and tutoring sessions as needed. UniTutor serves as a tool to help universities enhance their students' learning experience. With easy handling and adaptability, UniTutor connects students and tutors in the simplest and most dynamic way, all from the convenience of a system.
+
 # Implementation Process
 
 ## 1. Entity Creation
