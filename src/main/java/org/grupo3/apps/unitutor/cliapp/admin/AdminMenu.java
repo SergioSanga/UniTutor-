@@ -18,11 +18,11 @@ public class AdminMenu {
     private final CourseCreator courseCreator;
     private final StudentCreator studentCreator;
 
-    public AdminMenu(Scanner scanner) {
+    public AdminMenu(Scanner scanner, MentorCreator mentorCreator, CourseCreator courseCreator, StudentCreator studentCreator) {
         this.scanner = scanner;
-        this.mentorCreator = new MentorCreator(new MySQLMentorRepository());
-        this.courseCreator = new CourseCreator(new MySQLCourseRepository());
-        this.studentCreator = new StudentCreator(new MySQLStudentRepository());
+        this.mentorCreator = mentorCreator;
+        this.courseCreator = courseCreator;
+        this.studentCreator = studentCreator;
     }
 
     public void createMentor() {
@@ -41,8 +41,7 @@ public class AdminMenu {
             System.out.print("Ingrese matricula: ");
             String mentorTuition = this.scanner.next();
 
-            Mentor mentor = this.mentorCreator.create(
-                    mentorName, mentorSurname, mentorEmail, mentorTuition);
+            Mentor mentor = this.mentorCreator.create(mentorName, mentorSurname, mentorEmail, mentorTuition);
 
             System.out.println("¡Tutor registrado exitosamente!");
 
