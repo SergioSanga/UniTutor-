@@ -23,10 +23,7 @@ public class StudentCourseCreator {
 
         Student student = this.studentRepository.findByRecord(record);
 
-        StudentCourse studentCourseWithoutId = StudentCourse.create(
-                student.getStudentId(), courseId, LocalDateTime.now());
-
-        System.out.println(studentCourseWithoutId);
+        StudentCourse studentCourseWithoutId = StudentCourse.create(student.getStudentId(), courseId, LocalDateTime.now());
 
         return this.repository.save(studentCourseWithoutId);
     }

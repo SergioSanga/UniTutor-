@@ -21,8 +21,6 @@ public class CourseCreator {
 
         Course courseWithoutId = Course.createWithoutId(name, code, year, module, semester, credits);
 
-        System.out.println(courseWithoutId);
-
         return repository.save(courseWithoutId);
     }
 

@@ -35,8 +35,6 @@ public class MentoringCreator {
 
         Mentoring mentoringWithoutId = Mentoring.createWithoutId(name, modality, room, meetingLink, mentor.getMentorID(), course.getId());
 
-        System.out.println(mentoringWithoutId);
-
         return repository.save(mentoringWithoutId);
     }
 

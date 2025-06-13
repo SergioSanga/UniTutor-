@@ -25,8 +25,6 @@ public class StudentMentoringCreator {
 
         StudentMentoring studentMentoringWithoutId = StudentMentoring.create(student.getStudentId(), mentoringId, LocalDateTime.now());
 
-        System.out.println(studentMentoringWithoutId);
-
         return this.repository.save(studentMentoringWithoutId);
     }
 
