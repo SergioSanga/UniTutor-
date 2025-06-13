@@ -1,10 +1,10 @@
-package org.grupo3.contexts.unitutor.studentMentoring.application;
+package org.grupo3.contexts.unitutor.student_mentoring.application;
 
 import org.grupo3.contexts.unitutor.student.domain.ByRecordStudentFinder;
 import org.grupo3.contexts.unitutor.student.domain.Student;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
-import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoring;
-import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoringRepository;
+import org.grupo3.contexts.unitutor.student_mentoring.domain.StudentMentoring;
+import org.grupo3.contexts.unitutor.student_mentoring.domain.StudentMentoringRepository;
 
 import java.time.LocalDateTime;
 

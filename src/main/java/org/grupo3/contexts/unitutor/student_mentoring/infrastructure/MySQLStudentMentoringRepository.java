@@ -1,8 +1,8 @@
-package org.grupo3.contexts.unitutor.studentMentoring.infrastructure;
+package org.grupo3.contexts.unitutor.student_mentoring.infrastructure;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
-import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoring;
-import org.grupo3.contexts.unitutor.studentMentoring.domain.StudentMentoringRepository;
+import org.grupo3.contexts.unitutor.student_mentoring.domain.StudentMentoring;
+import org.grupo3.contexts.unitutor.student_mentoring.domain.StudentMentoringRepository;
 
 import java.sql.*;
 

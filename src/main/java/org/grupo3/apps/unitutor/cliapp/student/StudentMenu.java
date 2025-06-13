@@ -8,10 +8,10 @@ import org.grupo3.contexts.unitutor.mentoring.domain.Mentoring;
 import org.grupo3.contexts.unitutor.mentoring.infrastructure.MySQLMentoringRepository;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
 import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
-import org.grupo3.contexts.unitutor.studentMentoring.application.StudentMentoringCreator;
-import org.grupo3.contexts.unitutor.studentMentoring.infrastructure.MySQLStudentMentoringRepository;
-import org.grupo3.contexts.unitutor.studentcourse.application.StudentCourseCreator;
-import org.grupo3.contexts.unitutor.studentcourse.infrastructure.MySQLStudentCourseRepository;
+import org.grupo3.contexts.unitutor.student_mentoring.application.StudentMentoringCreator;
+import org.grupo3.contexts.unitutor.student_mentoring.infrastructure.MySQLStudentMentoringRepository;
+import org.grupo3.contexts.unitutor.student_course.application.StudentCourseCreator;
+import org.grupo3.contexts.unitutor.student_course.infrastructure.MySQLStudentCourseRepository;
 
 import java.util.Scanner;
 import java.util.List;

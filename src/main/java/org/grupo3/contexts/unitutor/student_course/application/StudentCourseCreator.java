@@ -1,10 +1,10 @@
-package org.grupo3.contexts.unitutor.studentcourse.application;
+package org.grupo3.contexts.unitutor.student_course.application;
 
 import org.grupo3.contexts.unitutor.student.domain.ByRecordStudentFinder;
 import org.grupo3.contexts.unitutor.student.domain.Student;
 import org.grupo3.contexts.unitutor.student.domain.StudentRepository;
-import org.grupo3.contexts.unitutor.studentcourse.domain.StudentCourse;
-import org.grupo3.contexts.unitutor.studentcourse.domain.StudentCourseRepository;
+import org.grupo3.contexts.unitutor.student_course.domain.StudentCourse;
+import org.grupo3.contexts.unitutor.student_course.domain.StudentCourseRepository;
 
 import java.time.LocalDateTime;
 

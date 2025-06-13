@@ -1,8 +1,8 @@
-package org.grupo3.contexts.unitutor.studentcourse.infrastructure;
+package org.grupo3.contexts.unitutor.student_course.infrastructure;
 
 import org.grupo3.contexts.shared.infrastructure.ConnectionProvider;
-import org.grupo3.contexts.unitutor.studentcourse.domain.StudentCourse;
-import org.grupo3.contexts.unitutor.studentcourse.domain.StudentCourseRepository;
+import org.grupo3.contexts.unitutor.student_course.domain.StudentCourse;
+import org.grupo3.contexts.unitutor.student_course.domain.StudentCourseRepository;
 
 import java.sql.*;
 
