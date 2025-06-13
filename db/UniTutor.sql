@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS Course ( -- Materia
     name VARCHAR(100) UNIQUE NOT NULL, -- nombre
     code VARCHAR(100) NOT NULL, -- código
     year INT NOT NULL, -- anio
-    term INT NOT NULL, -- semestre
+    semester INT NOT NULL, -- semestre
     module INT NOT NULL, -- modulo
     credits INT NOT NULL -- creditos
 );
@@ -74,8 +74,8 @@ VALUES	('John', 'Doe', 'john.doe@example.com', '123456', '2025-01-01');
 SELECT Student.*
 FROM Student;
 
-INSERT INTO Course(name, code, year, term, module, credits)
-VALUES	('Software Development I', 'ABC123', 2025, 1, 3, 3);
+INSERT INTO Course(name, code, year, semester, module, credits)
+VALUES	('Software Development I', 'ABC123', 2025, 1, 3, 2);
 
 SELECT Course.*
 FROM Course;
