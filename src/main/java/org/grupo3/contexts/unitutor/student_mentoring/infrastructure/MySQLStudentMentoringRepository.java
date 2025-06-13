@@ -10,10 +10,11 @@ public class MySQLStudentMentoringRepository implements StudentMentoringReposito
 
     @Override
     public StudentMentoring save(StudentMentoring studentMentoring) {
+        Connection connection = null;
         try {
             String sql = "INSERT INTO StudentMentoring(student_id, mentoring_id, registration_datetime) VALUES (?, ?, ?)";
 
-            Connection connection = ConnectionProvider.getConnection();
+            connection = ConnectionProvider.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql);
 
             statement.setInt(1, studentMentoring.getStudentId());
@@ -21,11 +22,11 @@ public class MySQLStudentMentoringRepository implements StudentMentoringReposito
             statement.setTimestamp(3, Timestamp.valueOf(studentMentoring.getRegistrationDateTime()));
 
             statement.executeUpdate();
-
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
-
         return studentMentoring;
     }
 }
