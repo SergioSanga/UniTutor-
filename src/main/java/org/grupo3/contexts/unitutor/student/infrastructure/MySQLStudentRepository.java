@@ -11,12 +11,13 @@ import java.util.Optional;
 public class MySQLStudentRepository implements StudentRepository {
     @Override
     public Student save(Student student) {
-        String sql = "INSERT INTO Student(name, surname, email, record, registration_date) VALUES (?, ?, ?, ?, ?)";
+        Connection connection = null;
+        try {
+            String sql = "INSERT INTO Student(name, surname, email, record, registration_date) VALUES (?, ?, ?, ?, ?)";
 
-        try (
-                Connection conn = ConnectionProvider.getConnection();
-                PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)
-        ) {
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+
             statement.setString(1, student.getName());
             statement.setString(2, student.getSurname());
             statement.setString(3, student.getEmail());
@@ -31,19 +32,21 @@ public class MySQLStudentRepository implements StudentRepository {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
-
         return student;
     }
 
     @Override
     public Optional<Student> searchByRecord(String record) {
+        Connection connection = null;
         Student student = null;
         try {
             String sql = "SELECT * FROM Student WHERE record = ?";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             statement.setString(1, record);
             ResultSet result = statement.executeQuery();
@@ -51,14 +54,13 @@ public class MySQLStudentRepository implements StudentRepository {
             if (result.next()) {
                 student = this.toStudent(result);
             }
-
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return Optional.ofNullable(student);
-
     }
-
 
     private Student toStudent(ResultSet resultSet) throws SQLException {
         return Student.createWithId(

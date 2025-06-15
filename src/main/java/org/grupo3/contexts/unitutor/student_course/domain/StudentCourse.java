@@ -1,4 +1,4 @@
-package org.grupo3.contexts.unitutor.studentcourse.domain;
+package org.grupo3.contexts.unitutor.student_course.domain;
 import java.time.LocalDateTime;
 
 public class StudentCourse {

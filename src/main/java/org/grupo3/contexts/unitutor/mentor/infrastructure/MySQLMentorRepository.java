@@ -11,11 +11,12 @@ import java.util.Optional;
 public class MySQLMentorRepository implements MentorRepository {
     @Override
     public Mentor save(Mentor mentor) {
+        Connection connection = null;
         try {
             String sql = "INSERT INTO Mentor(name, surname, email, tuition, registration_date) VALUES (?, ?, ?, ?, ?)";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
             statement.setString(1, mentor.getName());
             statement.setString(2, mentor.getSurname());
@@ -31,18 +32,21 @@ public class MySQLMentorRepository implements MentorRepository {
             }
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return mentor;
     }
 
     @Override
     public Optional<Mentor> searchByTuition(String tuition) {
+        Connection connection = null;
         Mentor mentor = null;
         try {
             String sql = "SELECT * FROM Mentor WHERE tuition = ?";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             statement.setString(1, tuition);
             ResultSet result = statement.executeQuery();
@@ -53,6 +57,8 @@ public class MySQLMentorRepository implements MentorRepository {
 
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return Optional.ofNullable(mentor);
     }

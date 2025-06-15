@@ -12,17 +12,18 @@ import java.util.Optional;
 public class MySQLCourseRepository implements CourseRepository {
     @Override
     public Course save(Course course) {
+        Connection connection = null;
         try {
-            String sql = "INSERT INTO Course(name, code, year, module, semester, credits) VALUES (?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO Course(name, code, year, semester, module, credits) VALUES (?, ?, ?, ?, ?, ?)";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
             statement.setString(1, course.getName());
             statement.setString(2, course.getCode());
             statement.setInt(3, course.getYear());
-            statement.setInt(4, course.getModule());
-            statement.setInt(5, course.getSemester());
+            statement.setInt(4, course.getSemester());
+            statement.setInt(5, course.getModule());
             statement.setInt(6, course.getCredits());
 
             statement.executeUpdate();
@@ -33,18 +34,21 @@ public class MySQLCourseRepository implements CourseRepository {
             }
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return course;
     }
 
     @Override
     public Optional<Course> searchByCode(String code) {
+        Connection connection = null;
         Course course = null;
         try {
                 String sql = "SELECT * FROM Course WHERE code = ?";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             statement.setString(1, code);
             ResultSet result = statement.executeQuery();
@@ -55,6 +59,8 @@ public class MySQLCourseRepository implements CourseRepository {
 
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
         return Optional.ofNullable(course);
     }
@@ -62,12 +68,13 @@ public class MySQLCourseRepository implements CourseRepository {
 
     @Override
     public List<Course> serchAllCourse() {
+        Connection connection = null;
         List<Course> course = new LinkedList<>();
         try {
             String sql = "SELECT * FROM Course";
 
-            Connection conn = ConnectionProvider.getConnection();
-            PreparedStatement statement = conn.prepareStatement(sql);
+            connection = ConnectionProvider.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql);
 
             ResultSet results = statement.executeQuery();
 
@@ -76,8 +83,10 @@ public class MySQLCourseRepository implements CourseRepository {
             }
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            ConnectionProvider.freeConnection(connection);
         }
-        return course;//1
+        return course;
     }
 
     private Course toCourse(ResultSet resultSet) throws SQLException {

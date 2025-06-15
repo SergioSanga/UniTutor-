@@ -1,6 +1,9 @@
 package org.grupo3.contexts.unitutor.course.application;
+
 import org.grupo3.contexts.unitutor.course.domain.Course;
 import org.grupo3.contexts.unitutor.course.domain.CourseRepository;
+
+import java.util.regex.Pattern;
 
 public class CourseCreator {
     public final CourseRepository repository;
@@ -9,17 +12,15 @@ public class CourseCreator {
         this.repository = repository;
     }
 
-    public Course create(String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
+    public Course create(String name, String code, Integer year, Integer semester, Integer module, Integer credits) {
         validateName(name);
         validateCode(code);
         validateYear(year);
-        validateModule(module);
         validateSemester(semester);
+        validateModule(module);
         validateCredits(credits);
 
-        Course courseWithoutId = Course.createWithoutId(name, code, year, module, semester, credits);
-
-        System.out.println(courseWithoutId);
+        Course courseWithoutId = Course.createWithoutId(name, code, year, semester, module, credits);
 
         return repository.save(courseWithoutId);
     }
@@ -31,7 +32,8 @@ public class CourseCreator {
     }
 
     private void validateCode(String code) {
-        if (code == null || !code.matches("^[A-Za-z0-9]$")) {
+        Pattern pattern = Pattern.compile("^[A-Z]{3}[1-9]{3}$");
+        if (code == null || !pattern.matcher(code).matches()) {
             throw new IllegalArgumentException("The code is invalid.");
         }
     }
@@ -42,15 +44,15 @@ public class CourseCreator {
         }
     }
 
-    private void validateModule(Integer module) {
-        if (module == null || module < 1) {
-            throw new IllegalArgumentException("The module is invalid.");
-        }
-    }
-
     private void validateSemester(Integer semester) {
         if (semester == null || semester != 1 && semester != 2) {
             throw new IllegalArgumentException("The semester is invalid.");
+        }
+    }
+
+    private void validateModule(Integer module) {
+        if (module == null || module < 1) {
+            throw new IllegalArgumentException("The module is invalid.");
         }
     }
 

@@ -5,26 +5,26 @@ public class Course {
     private String name;
     private String code;
     private Integer year;
-    private Integer module;
     private Integer semester;
+    private Integer module;
     private Integer credits;
 
-    private Course(Integer id, String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
+    private Course(Integer id, String name, String code, Integer year, Integer semester, Integer module, Integer credits) {
         this.id = id;
         this.name = name;
         this.code = code;
         this.year = year;
-        this.module = module;
         this.semester = semester;
+        this.module = module;
         this.credits = credits;
     }
 
-    public static Course createWithId(Integer id, String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
-        return new Course(id, name, code, year, module, semester, credits);
+    public static Course createWithId(Integer id, String name, String code, Integer year, Integer semester, Integer module, Integer credits) {
+        return new Course(id, name, code, year, semester, module, credits);
     }
 
-    public static Course createWithoutId(String name, String code, Integer year, Integer module, Integer semester, Integer credits) {
-        return new Course(null, name, code, year, module, semester, credits);
+    public static Course createWithoutId(String name, String code, Integer year, Integer semester, Integer module, Integer credits) {
+        return new Course(null, name, code, year, semester, module, credits);
     }
 
     public Integer getId() {
@@ -43,12 +43,12 @@ public class Course {
         return year;
     }
 
-    public Integer getModule() {
-        return module;
-    }
-
     public Integer getSemester() {
         return semester;
+    }
+
+    public Integer getModule() {
+        return module;
     }
 
     public Integer getCredits() {
@@ -71,12 +71,12 @@ public class Course {
         this.year = year;
     }
 
-    public void setModule(Integer module) {
-        this.module = module;
-    }
-
     public void setSemester(Integer semester) {
         this.semester = semester;
+    }
+
+    public void setModule(Integer module) {
+        this.module = module;
     }
 
     public void setCredits(Integer credits) {
@@ -90,8 +90,8 @@ public class Course {
                 ", name='" + name + '\'' +
                 ", code='" + code + '\'' +
                 ", year=" + year +
-                ", module=" + module +
                 ", semester=" + semester +
+                ", module=" + module +
                 ", credits=" + credits +
                 '}';
     }
