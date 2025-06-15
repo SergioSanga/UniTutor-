@@ -29,8 +29,10 @@ public class MentorMenu {
         try {
             System.out.println("***CREAR UNA TUTORIA***");
 
+            scanner.nextLine();
+
             System.out.print("Ingrese la matricula del tutor: ");
-            String mentorTuition = this.scanner.next();
+            String mentorTuition = this.scanner.nextLine();
 
             Mentor mentor = this.byTuitionMentorFinder.findByTuition(mentorTuition);
 
@@ -42,7 +44,7 @@ public class MentorMenu {
             }
 
             System.out.print("Ingrese el codigo de la materia: ");
-            String courseCode = this.scanner.next();
+            String courseCode = this.scanner.nextLine();
 
             Course course = this.byCodeCourseFinder.findCourseByCode(courseCode);
 
@@ -53,10 +55,10 @@ public class MentorMenu {
             String mentoringModality = this.scanner.nextLine();
 
             System.out.print("Ingrese el numero de sala: ");
-            Integer mentoringRoom = this.scanner.nextInt();
+            Integer mentoringRoom = Integer.parseInt(this.scanner.nextLine());
 
             System.out.print("Ingrese el link de la reunion: ");
-            String mentoringMeetingLink = this.scanner.next();
+            String mentoringMeetingLink = this.scanner.nextLine();
 
             Mentoring mentoring = this.mentoringCreator.create(mentoringName, mentoringModality, mentoringRoom, mentoringMeetingLink, mentor.getMentorID(), course.getId());
 

@@ -2,13 +2,10 @@ package org.grupo3.apps.unitutor.cliapp.admin;
 
 import org.grupo3.contexts.unitutor.course.application.CourseCreator;
 import org.grupo3.contexts.unitutor.course.domain.Course;
-import org.grupo3.contexts.unitutor.course.infrastructure.MySQLCourseRepository;
 import org.grupo3.contexts.unitutor.mentor.application.MentorCreator;
 import org.grupo3.contexts.unitutor.mentor.domain.Mentor;
-import org.grupo3.contexts.unitutor.mentor.infrastructure.MySQLMentorRepository;
 import org.grupo3.contexts.unitutor.student.application.StudentCreator;
 import org.grupo3.contexts.unitutor.student.domain.Student;
-import org.grupo3.contexts.unitutor.student.infrastructure.MySQLStudentRepository;
 
 import java.util.Scanner;
 
@@ -29,6 +26,8 @@ public class AdminMenu {
         try {
             System.out.println("***CREAR UN TUTOR***");
 
+            scanner.nextLine();
+
             System.out.print("Ingrese nombre: ");
             String mentorName = this.scanner.nextLine();
 
@@ -36,10 +35,10 @@ public class AdminMenu {
             String mentorSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
-            String mentorEmail = this.scanner.next();
+            String mentorEmail = this.scanner.nextLine();
 
             System.out.print("Ingrese matricula: ");
-            String mentorTuition = this.scanner.next();
+            String mentorTuition = this.scanner.nextLine();
 
             Mentor mentor = this.mentorCreator.create(mentorName, mentorSurname, mentorEmail, mentorTuition);
 
@@ -56,39 +55,42 @@ public class AdminMenu {
         try {
             System.out.println("***CREAR UNA MATERIA***");
 
+            scanner.nextLine();
+
             System.out.print("Ingrese el nombre: ");
             String name = this.scanner.nextLine();
 
             System.out.print("Ingrese el código (formato ABC123): ");
-            String code = this.scanner.next();
+            String code = this.scanner.nextLine();
 
             System.out.print("Ingrese el año en que se cursa (>= 2025): ");
-            int year = this.scanner.nextInt();
+            int year = Integer.parseInt(this.scanner.nextLine());
 
             System.out.print("Ingrese el semestre (1 o 2): ");
-            int semester = this.scanner.nextInt();
+            int semester = Integer.parseInt(this.scanner.nextLine());
 
             System.out.print("Ingrese el módulo (>= 1): ");
-            int module = this.scanner.nextInt();
+            int module = Integer.parseInt(this.scanner.nextLine());
 
             System.out.print("Ingrese los créditos (>= 1): ");
-            int credits = this.scanner.nextInt();
+            int credits = Integer.parseInt(this.scanner.nextLine());
 
-            Course course = this.courseCreator.create(name, code, year, module, semester, credits);
+            Course course = this.courseCreator.create(name, code, year, semester, module, credits);
 
             System.out.println("¡Materia registrada exitosamente!");
 
-            System.out.printf("Id: %d, Nombre: %s, Código: %s, Año: %d, Módulo: %d, Semestre: %d, Créditos: %d\n",
-                    course.getId(), course.getName(), course.getCode(), course.getYear(), course.getModule(), course.getSemester(), course.getCredits());
+            System.out.printf("Id: %d, Nombre: %s, Código: %s, Año: %d, Semestre: %d, Módulo: %d, Créditos: %d\n",
+                    course.getId(), course.getName(), course.getCode(), course.getYear(), course.getSemester(), course.getModule(), course.getCredits());
         } catch (Exception e) {
             System.out.println("Error al crear la materia: " + e.getMessage());
         }
     }
 
-
     public void createStudent() {
         try {
             System.out.println("***CREAR UN ESTUDIANTE***");
+
+            scanner.nextLine();
 
             System.out.print("Ingrese nombre: ");
             String studentName = this.scanner.nextLine();
@@ -97,10 +99,10 @@ public class AdminMenu {
             String studentSurname = this.scanner.nextLine();
 
             System.out.print("Ingrese email: ");
-            String studentEmail = this.scanner.next();
+            String studentEmail = this.scanner.nextLine();
 
             System.out.print("Ingrese el legajo: ");
-            String studentRecord = this.scanner.next();
+            String studentRecord = this.scanner.nextLine();
 
             Student student = this.studentCreator.create(studentName, studentSurname, studentEmail, studentRecord);
 

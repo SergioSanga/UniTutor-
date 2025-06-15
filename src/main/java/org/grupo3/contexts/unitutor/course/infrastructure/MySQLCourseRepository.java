@@ -14,7 +14,7 @@ public class MySQLCourseRepository implements CourseRepository {
     public Course save(Course course) {
         Connection connection = null;
         try {
-            String sql = "INSERT INTO Course(name, code, year, module, semester, credits) VALUES (?, ?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO Course(name, code, year, semester, module, credits) VALUES (?, ?, ?, ?, ?, ?)";
 
             connection = ConnectionProvider.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -22,8 +22,8 @@ public class MySQLCourseRepository implements CourseRepository {
             statement.setString(1, course.getName());
             statement.setString(2, course.getCode());
             statement.setInt(3, course.getYear());
-            statement.setInt(4, course.getModule());
-            statement.setInt(5, course.getSemester());
+            statement.setInt(4, course.getSemester());
+            statement.setInt(5, course.getModule());
             statement.setInt(6, course.getCredits());
 
             statement.executeUpdate();
